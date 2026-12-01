@@ -569,6 +569,155 @@ img {
   color: var(--accent);
 }
 
+.contact-band a:not(.button) {
+  color: inherit;
+}
+
+/* 상담 신청 양식. 접수 주소가 있을 때만 보이고(consult.js), 그때 띠는 글과 양식의 두 칸이 된다. */
+
+.contact-band.has-form {
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  align-items: start;
+}
+
+.contact-band [hidden] {
+  display: none;
+}
+
+.consult {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding: 28px;
+  background: var(--bg);
+  color: var(--text);
+  border-radius: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.field-wide {
+  grid-column: 1 / -1;
+}
+
+.consult input[type="text"],
+.consult input[type="tel"],
+.consult select,
+.consult textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.consult textarea {
+  resize: vertical;
+}
+
+.consult :is(input, select, textarea, button):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* 사람에게는 안 보이고 자동 입력 프로그램만 채우는 칸 */
+.consult-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.consents {
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 16px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.check input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  accent-color: var(--accent);
+}
+
+.consent-note {
+  margin: 0 0 10px 30px;
+  color: var(--text-muted);
+}
+
+.consult-actions {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  align-items: center;
+}
+
+.contact-band .consult .button {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.consult .button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.consult-status {
+  flex: 1 1 200px;
+  color: var(--text-muted);
+}
+
+.consult-status.is-error {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.consult-done {
+  padding: 28px;
+  background: var(--bg);
+  color: var(--text);
+  border-radius: 12px;
+}
+
+.contact-band .consult-done .body {
+  margin-top: 8px;
+  color: var(--text-muted);
+}
+
+@media (max-width: 1023px) {
+  .contact-band.has-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 479px) {
+  .consult {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+}
+
 .en {
   max-width: 720px;
   padding: 56px 0;
@@ -817,4 +966,420 @@ td:first-child {
   .split {
     grid-template-columns: 1fr;
   }
+}
+
+/* 학원 안내 구획(관리 방식, 프로그램, 윈터스쿨, 오시는 길).
+   판은 계정 삭제 페이지의 choice와 같은 면(surface, 모서리 20px)이다. */
+
+.section {
+  padding: 96px 0;
+}
+
+.section-head {
+  max-width: 640px;
+  margin-bottom: 40px;
+}
+
+.section-head > .icon {
+  width: 28px;
+  height: 28px;
+  margin-bottom: 12px;
+  color: var(--accent);
+}
+
+.section-head .title + .body {
+  margin-top: 12px;
+}
+
+.cards {
+  display: grid;
+  gap: 16px;
+}
+
+.cards + .cards {
+  margin-top: 16px;
+}
+
+.cards-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cards-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 28px;
+  background: var(--surface);
+  border-radius: 20px;
+}
+
+.card > .icon {
+  width: 28px;
+  height: 28px;
+  margin-bottom: 8px;
+  color: var(--accent);
+}
+
+.card ul {
+  margin: 4px 0 8px;
+  padding-left: 20px;
+}
+
+.card .actions {
+  margin-top: 16px;
+}
+
+.plan-tag {
+  color: var(--accent);
+}
+
+.plan-strong {
+  background: var(--accent-soft);
+}
+
+.plan > .body:last-child {
+  margin-top: auto;
+}
+
+.day {
+  display: grid;
+  gap: 16px;
+  margin-top: 56px;
+}
+
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.flow li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px 8px 8px;
+  background: var(--surface);
+  border-radius: 999px;
+}
+
+.flow-step {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.info-list {
+  display: grid;
+  gap: 12px;
+  margin: 8px 0 0;
+}
+
+.info-list > div {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+}
+
+.info-list dd {
+  margin: 0;
+}
+
+@media (max-width: 1023px) {
+  .cards-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .site-nav .wide-only {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding: 56px 0;
+  }
+
+  .cards-2,
+  .cards-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 24px 20px;
+  }
+}
+
+/* 요금, 윈터스쿨, 단과 시간표, 리포트. 숫자는 자리 폭이 같은 숫자로 둔다. */
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.prices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: auto 0 0;
+  padding-top: 20px;
+  border-top: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+}
+
+.prices dt {
+  margin-bottom: 2px;
+}
+
+.prices dd {
+  margin: 0;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.price {
+  font-size: clamp(26px, 2.6vw, 34px);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+}
+
+.plan > ul {
+  margin-bottom: 20px;
+}
+
+/* 판 밖에 두는 설명 줄. 이름은 왼쪽, 풀이는 오른쪽이고 줄 사이는 선으로 나눈다. */
+.notes {
+  display: grid;
+  margin: 24px 0 0;
+}
+
+.notes > div {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 68ch);
+  gap: 4px 24px;
+  align-items: baseline;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+
+.notes > div:first-child {
+  border-top: 0;
+}
+
+.notes dd {
+  margin: 0;
+}
+
+.reports {
+  margin-top: 56px;
+}
+
+.reports .notes {
+  margin-top: 8px;
+}
+
+/* 윈터스쿨 하루. 08:30부터 23:30까지 15시간 가운데 의무자습이 13칸, 선택자습이 2칸이다. */
+.daybar {
+  margin: 12px 0 8px;
+}
+
+.daybar-track {
+  display: grid;
+  grid-template-columns: 13fr 2fr;
+  gap: 3px;
+  font-weight: 600;
+}
+
+.daybar-track span {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 12px;
+  white-space: nowrap;
+}
+
+.daybar-must {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: 12px 4px 4px 12px;
+}
+
+.daybar-free {
+  justify-content: center;
+  padding: 0;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 4px 12px 12px 4px;
+}
+
+.daybar-track .daybar-free {
+  padding: 0;
+}
+
+.daybar-ends {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.info-wide > div {
+  grid-template-columns: 120px minmax(0, 1fr);
+}
+
+.hours,
+.tel {
+  font-variant-numeric: tabular-nums;
+}
+
+.tel {
+  font-weight: 600;
+  text-decoration-thickness: 1px;
+}
+
+.card-foot {
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+/* 단과 시간표 */
+
+.classes {
+  margin-top: 56px;
+}
+
+.classes-head {
+  max-width: 640px;
+  margin-bottom: 20px;
+}
+
+.classes-head .body {
+  margin-top: 8px;
+}
+
+.timetable {
+  table-layout: fixed;
+  border-top: 1px solid var(--line);
+  font-size: inherit;
+}
+
+.timetable th,
+.timetable td {
+  padding: 16px 16px 16px 0;
+  vertical-align: top;
+}
+
+.timetable thead th:first-child,
+.timetable tbody th {
+  width: 148px;
+}
+
+.timetable tbody th {
+  color: var(--text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.timetable td:first-child {
+  font-weight: inherit;
+}
+
+.class-name {
+  display: block;
+  font-size: 17px;
+  line-height: 1.45;
+  font-weight: 600;
+}
+
+.class-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: 6px;
+  color: var(--text-muted);
+}
+
+.grade {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .notes > div {
+    grid-template-columns: 1fr;
+  }
+
+  .info-wide > div {
+    grid-template-columns: 104px minmax(0, 1fr);
+  }
+
+  /* 좁은 화면에서는 시간마다 한 묶음으로 풀고, 요일을 칸 앞에 적는다. 빈 칸은 감춘다. */
+  .timetable,
+  .timetable tbody,
+  .timetable tr,
+  .timetable th,
+  .timetable td {
+    display: block;
+    width: auto;
+  }
+
+  .timetable thead,
+  .timetable .is-empty {
+    display: none;
+  }
+
+  .timetable tbody tr {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .timetable tbody th,
+  .timetable td {
+    padding: 0;
+    border: 0;
+  }
+
+  .timetable tbody th {
+    width: auto;
+    margin-bottom: 4px;
+  }
+
+  .timetable td {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    column-gap: 12px;
+    padding-top: 10px;
+  }
+
+  .timetable td::before {
+    content: attr(data-day);
+    grid-row: span 2;
+    padding-top: 2px;
+    color: var(--text-muted);
+    font-size: 15px;
+    font-weight: 500;
+  }
+}
+
+/* 윈터스쿨 구획의 온라인 등록 단추 */
+.winter-apply {
+  margin: 20px 0 0;
 }
