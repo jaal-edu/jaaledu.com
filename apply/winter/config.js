@@ -189,7 +189,7 @@ window.JaalWinterConfig = {
         },
         {
           "label": "보관 기간",
-          "value": "확정 후 안내드립니다"
+          "value": "촬영일부터 30일"
         },
         {
           "label": "관리 책임자",
