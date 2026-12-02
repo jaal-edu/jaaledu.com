@@ -193,7 +193,7 @@ window.JaalWinterConfig = {
         },
         {
           "label": "관리 책임자",
-          "value": "확정 후 안내드립니다"
+          "value": "대표 송진화 (contact@jaaledu.com)"
         }
       ],
       "refusal": ""
