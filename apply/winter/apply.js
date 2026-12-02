@@ -163,9 +163,9 @@
     }
     if (target === 2) {
       need("course", a.course, "코스를 선택해 주십시오.");
-      need("tablet", a.tablet, "태블릿 지참 여부를 선택해 주십시오.");
+      need("tablet", a.tablet, "태블릿이 있는지 선택해 주십시오.");
       if (a.tablet === "OWN")
-        need("tabletModel", a.tabletModel, "지참하는 태블릿 기종을 선택해 주십시오.");
+        need("tabletModel", a.tabletModel, "태블릿 기종을 선택해 주십시오.");
       need(
         "startOn",
         !a.startOn || (a.startOn >= config.period.startOn && a.startOn <= config.period.endOn),
@@ -533,7 +533,7 @@
       })
       .join("");
     return (
-      '<h1 class="step-title">코스 선택</h1><p class="step-lead">코스와 태블릿 지참 여부를 선택해 주십시오.</p>' +
+      '<h1 class="step-title">코스 선택</h1><p class="step-lead">코스와 태블릿 소지 여부를 선택해 주십시오.</p>' +
       radioField(
         "course",
         "코스",
@@ -551,10 +551,10 @@
         : "") +
       radioField(
         "tablet",
-        "태블릿",
+        "태블릿 소지 여부",
         [
-          { value: "OWN", label: "본인 태블릿 지참" },
-          { value: "RENTAL", label: "대여 희망" },
+          { value: "OWN", label: "있음" },
+          { value: "RENTAL", label: "없음" },
         ],
         { hint: config.tabletNote },
       ) +
