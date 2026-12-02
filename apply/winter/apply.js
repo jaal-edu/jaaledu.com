@@ -72,6 +72,18 @@
       // 안내 내용이 바뀌었으면 앞서 한 동의는 다시 받는다.
       if (saved.termsVersion !== config.termsVersion) answers.consents = {};
       if (!answers.consentAt || saved.termsVersion !== config.termsVersion) answers.consentAt = {};
+      // 폼에서 뺀 칸(단과 수업, 시작 희망일)과 바뀐 선택지(태블릿 기종)는 예전에 적어 둔 값을 버린다.
+      const codes = [];
+      config.electives.forEach(function (group) {
+        group.options.forEach(function (option) {
+          codes.push(option.code);
+        });
+      });
+      answers.electives = (answers.electives || []).filter(function (code) {
+        return codes.indexOf(code) >= 0;
+      });
+      answers.startOn = "";
+      if (config.tabletModels.indexOf(answers.tabletModel) < 0) answers.tabletModel = "";
       step = Math.min(Math.max(Number(saved.step) || 0, 0), LAST_STEP);
     } catch {
       answers = emptyAnswers();
@@ -153,7 +165,7 @@
       need("course", a.course, "코스를 선택해 주십시오.");
       need("tablet", a.tablet, "태블릿 지참 여부를 선택해 주십시오.");
       if (a.tablet === "OWN")
-        need("tabletModel", a.tabletModel.trim(), "지참하는 태블릿 기종을 입력해 주십시오.");
+        need("tabletModel", a.tabletModel, "지참하는 태블릿 기종을 선택해 주십시오.");
       need(
         "startOn",
         !a.startOn || (a.startOn >= config.period.startOn && a.startOn <= config.period.endOn),
@@ -521,7 +533,7 @@
       })
       .join("");
     return (
-      '<h1 class="step-title">코스 선택</h1><p class="step-lead">코스와 단과 수업, 태블릿 지참 여부를 선택해 주십시오.</p>' +
+      '<h1 class="step-title">코스 선택</h1><p class="step-lead">코스와 태블릿 지참 여부를 선택해 주십시오.</p>' +
       radioField(
         "course",
         "코스",
@@ -529,12 +541,14 @@
           return { value: c.code, label: c.name, sub: c.description, note: c.note };
         }),
       ) +
-      '<fieldset class="field"><legend class="label">단과 수업<span class="optional">선택, 수강료 별도</span></legend>' +
-      '<p class="hint">' +
-      e(config.businesses.academy.name) +
-      "에서 진행하는 수업입니다. 여러 과목을 선택할 수 있습니다.</p>" +
-      electives +
-      "</fieldset>" +
+      (config.electives.length
+        ? '<fieldset class="field"><legend class="label">단과 수업<span class="optional">선택, 수강료 별도</span></legend>' +
+          '<p class="hint">' +
+          e(config.businesses.academy.name) +
+          "에서 진행하는 수업입니다. 여러 과목을 선택할 수 있습니다.</p>" +
+          electives +
+          "</fieldset>"
+        : "") +
       radioField(
         "tablet",
         "태블릿",
@@ -545,21 +559,14 @@
         { hint: config.tabletNote },
       ) +
       (answers.tablet === "OWN"
-        ? textField("tabletModel", "태블릿 기종", {
-            maxlength: 50,
-            placeholder: "예: iPad Air, 갤럭시 탭 S9",
-          })
+        ? radioField(
+            "tabletModel",
+            "태블릿 기종",
+            config.tabletModels.map(function (model) {
+              return { value: model, label: model };
+            }),
+          )
         : "") +
-      textField("startOn", "시작 희망일", {
-        type: "date",
-        optional: true,
-        min: config.period.startOn,
-        max: config.period.endOn,
-        hint:
-          "개강일(" +
-          W.date(config.period.startOn) +
-          ")이 기본입니다. 중도에 등록하는 경우에만 바꿔 주십시오.",
-      }) +
       '<div class="field"><label class="label" for="f-requestNote">학습 관련 요청 사항<span class="optional">선택</span></label>' +
       '<textarea id="f-requestNote" data-field="requestNote" maxlength="1000">' +
       e(answers.requestNote) +
@@ -649,7 +656,9 @@
           ")",
       ) +
       row("코스", e(course ? course.name : "")) +
-      row("단과 수업", electiveNames().length ? e(electiveNames().join(", ")) : "선택 안 함") +
+      (config.electives.length
+        ? row("단과 수업", electiveNames().length ? e(electiveNames().join(", ")) : "선택 안 함")
+        : "") +
       row(config.businesses.cafe.name, W.won(f.cafeTotal)) +
       (f.academyTotal > 0
         ? row(
@@ -718,7 +727,9 @@
       row("정규수업 수강", a.regularClass ? "수강 중" : "해당 없음") +
       row("형제·자매 등록", a.sibling ? "있음 (" + e(a.siblingName || "") + ")" : "없음") +
       row("코스", e(a.courseName)) +
-      row("단과 수업", a.electiveNames.length ? e(a.electiveNames.join(", ")) : "선택 안 함") +
+      (config.electives.length
+        ? row("단과 수업", a.electiveNames.length ? e(a.electiveNames.join(", ")) : "선택 안 함")
+        : "") +
       row("태블릿", e(W.LABELS.tablet[a.tablet] || "") + (a.tabletModel ? " (" + e(a.tabletModel) + ")" : "")) +
       (a.startOn ? row("시작 희망일", e(W.date(a.startOn))) : "") +
       (a.requestNote ? row("요청 사항", e(a.requestNote)) : "") +
@@ -860,7 +871,7 @@
       course: a.course,
       electives: a.electives,
       tablet: a.tablet,
-      tabletModel: a.tablet === "OWN" ? a.tabletModel.trim() : null,
+      tabletModel: a.tablet === "OWN" ? a.tabletModel : null,
       startOn: a.startOn || null,
       requestNote: a.requestNote.trim() || null,
       consents: config.consents.filter(isAsked).map(function (c) {
@@ -921,7 +932,7 @@
         formError = "지금 접수가 몰려 있습니다. 잠시 뒤 다시 제출해 주십시오. 입력하신 내용은 그대로 남아 있습니다.";
       } else {
         formError =
-          "접수하지 못했습니다. 인터넷 연결을 확인한 뒤 다시 제출해 주십시오. 계속 되지 않으면 대표 번호로 문의해 주십시오. 입력하신 내용은 그대로 남아 있습니다.";
+          "접수하지 못했습니다. 잠시 뒤 다시 제출해 주십시오. 계속 되지 않으면 대표 번호로 문의해 주십시오. 입력하신 내용은 그대로 남아 있습니다.";
       }
       render(false);
     }

@@ -3,6 +3,8 @@
 // closed: true면 폼이 "접수가 마감되었습니다" 화면만 보인다.
 // termsVersion: 동의 문구나 documents를 고치면 올린다. 시트의 "약관 버전" 칸에 남는다.
 // fees: 월 금액(원). electiveMonthly는 단과 한 과목의 월 수강료이고 null이면 "수강료는 별도로 안내드립니다"로 보인다.
+// electives: 단과 수업 고르기. 비어 있으면 폼에 단과 수업 칸이 나오지 않는다(2026-12-02 뺌. 단과는 따로 신청받는다).
+// tabletModels: 본인 태블릿을 지참할 때 고르는 기종.
 // consents: group은 폼의 단계(FEE, PRIVACY, RULES, SIGN). requirement는 REQUIRED 필수, REQUIRED_IF_ACADEMY 프리미엄이나 단과를
 //   고르면 필수(아니면 숨김), REQUIRED_IF_PREMIUM 프리미엄이면 필수(아니면 숨김), OPTIONAL 선택(전체 동의에 넣지 않음), NOTICE 고지(체크 없음).
 //   code는 시트의 동의 기록에 그대로 남으므로 한번 쓴 code의 뜻을 바꾸지 않는다.
@@ -78,56 +80,8 @@ window.JaalWinterConfig = {
       "note": "담임 학습관리 수강료 별도(학원 교습비)"
     }
   ],
-  "electives": [
-    {
-      "name": "통합과학",
-      "options": [
-        {
-          "code": "INTEGRATED_SCIENCE",
-          "name": "통합과학"
-        }
-      ]
-    },
-    {
-      "name": "물리",
-      "options": [
-        {
-          "code": "PHYSICS_MECHANICS",
-          "name": "역학과 에너지"
-        },
-        {
-          "code": "PHYSICS_ELECTROMAGNETISM",
-          "name": "전자기와 양자"
-        }
-      ]
-    },
-    {
-      "name": "화학",
-      "options": [
-        {
-          "code": "CHEMISTRY_MATTER",
-          "name": "물질과 에너지"
-        },
-        {
-          "code": "CHEMISTRY_REACTION",
-          "name": "화학 반응의 세계"
-        }
-      ]
-    },
-    {
-      "name": "생명과학",
-      "options": [
-        {
-          "code": "BIOLOGY_CELL",
-          "name": "세포와 물질대사"
-        },
-        {
-          "code": "BIOLOGY_GENETICS",
-          "name": "생물의 유전"
-        }
-      ]
-    }
-  ],
+  "electives": [],
+  "tabletModels": ["iPad", "갤럭시 탭", "그 밖의 태블릿"],
   "feeSummary": [
     "윈터스쿨은 2개월(1. 1. ~ 2. 28.) 요금을 한 번에 결제합니다.",
     "학원 교습비(담임 학습관리·단과 수업)는 학원법 시행령의 교습비 반환 기준에 따라 환불합니다.",
