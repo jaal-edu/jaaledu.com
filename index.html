@@ -9,9 +9,10 @@
       content="천안의 관리형 스터디카페와 학원 자기주도 알지학원 자알, 학생 학습 관리 앱 자알e"
     />
     <link rel="icon" href="/assets/symbol.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/timetable.css?v=20261202" />
     <link rel="preload" href="/assets/img/app/planner.webp" as="image" />
     <link rel="stylesheet" href="/assets/fonts/pretendardvariable-dynamic-subset.css" />
-    <link rel="stylesheet" href="/assets/site.css" />
+    <link rel="stylesheet" href="/assets/site.css?v=20261202b" />
   </head>
   <body>
     <header class="site-header">
@@ -22,6 +23,7 @@
           <a class="wide-only" href="#app">자알e</a>
           <a class="wide-only" href="#programs">프로그램</a>
           <a class="wide-only" href="#winter">윈터스쿨</a>
+          <a class="wide-only" href="#classes">단과 수업</a>
           <a href="#visit">오시는 길</a>
           <a class="optional" href="#contact">문의하기</a>
         </nav>
@@ -339,51 +341,629 @@
               </p>
             </article>
           </div>
-          <div class="classes">
-            <div class="classes-head">
-              <h3 class="heading strong">단과 수업</h3>
-              <p class="body subtle">
-                수강료는 원비와 따로예요. 진도는 선생님과 정하는 중이고, 과목별 수강료와 정원은
-                정해지는 대로 알려 드릴게요.
-              </p>
-            </div>
-            <table class="timetable">
+        </div>
+      </section>
+
+      <section class="section snap" id="classes">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="title">단과 수업 시간표</h2>
+            <p class="body subtle">
+              2027년 1학기 시간표예요. 방학 특강도 함께 실었어요. 수강료는 원비와 따로이고, 과목별
+              수강료와 정원은 정해지는 대로 알려 드릴게요.
+            </p>
+          </div>
+          <fieldset class="tt-tabs">
+            <legend class="visually-hidden">과목 고르기</legend>
+            <label class="tt-tab label"><input type="radio" name="tt-subject" value="physics" checked />물리<span class="tt-count">15</span></label>
+            <label class="tt-tab label"><input type="radio" name="tt-subject" value="chemistry" />화학<span class="tt-count">11</span></label>
+            <label class="tt-tab label"><input type="radio" name="tt-subject" value="biology" />생명과학<span class="tt-count">7</span></label>
+            <label class="tt-tab label"><input type="radio" name="tt-subject" value="integrated" />통합과학<span class="tt-count">14</span></label>
+            <label class="tt-tab label"><input type="radio" name="tt-subject" value="middle" />중등 과학<span class="tt-count">12</span></label>
+          </fieldset>
+          <div class="tt-panel" data-subject="physics">
+            <h3 class="tt-subject heading strong">물리</h3>
+            <table class="tt">
+              <caption class="label strong">물리학<span class="tt-count">10개 반</span></caption>
               <thead>
                 <tr class="label">
-                  <th scope="col">시간</th>
-                  <th scope="col">월, 목</th>
-                  <th scope="col">화, 금</th>
-                  <th scope="col">수, 토</th>
+                  <th scope="col">요일과 시간</th>
+                  <th scope="col">수업</th>
+                  <th scope="col">선생님</th>
+                  <th scope="col">대상</th>
+                  <th scope="col">구분</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <th scope="row" class="label">10:20 ~ 12:00</th>
-                  <td data-day="월, 목"><span class="class-name">통합과학1</span><span class="class-meta caption"><span class="grade">예비고1</span>송진화 선생님</span></td>
-                  <td class="is-empty" data-day="화, 금"><span class="visually-hidden">수업 없음</span></td>
-                  <td data-day="수, 토"><span class="class-name">통합과학 수능</span><span class="class-meta caption"><span class="grade">예비고3</span>송진화 선생님</span></td>
+                  <th scope="row" class="tt-when"><span class="tt-day">월, 금</span> <span class="tt-time">9:00 ~ 12:00</span></th>
+                  <td class="tt-name">물리학 특강<span class="tt-note caption">1월 첫 주 개강</span></td>
+                  <td class="tt-teacher">송진화 원장</td>
+                  <td class="tt-target"></td>
+                  <td class="tt-kind">방학 특강 · 주 2회</td>
                 </tr>
                 <tr>
-                  <th scope="row" class="label">13:10 ~ 14:50</th>
-                  <td data-day="월, 목"><span class="class-name">물리학</span><span class="class-meta caption"><span class="grade">예비고2</span>박기현 선생님</span></td>
-                  <td data-day="화, 금"><span class="class-name">화학</span><span class="class-meta caption"><span class="grade">예비고2</span>송진화 선생님</span></td>
-                  <td data-day="수, 토"><span class="class-name">역학과 에너지, 전자기와 양자</span><span class="class-meta caption"><span class="grade">예비고3</span>윤상이 선생님</span></td>
+                  <th scope="row" class="tt-when"><span class="tt-day">화, 목</span> <span class="tt-time">13:00 ~ 16:00</span></th>
+                  <td class="tt-name">물리학 특강<span class="tt-note caption">12월 말 개강</span></td>
+                  <td class="tt-teacher">윤상이 선생님</td>
+                  <td class="tt-target"><span class="tt-pill caption">무학년</span></td>
+                  <td class="tt-kind">방학 특강 · 주 2회</td>
                 </tr>
                 <tr>
-                  <th scope="row" class="label">15:00 ~ 16:40</th>
-                  <td class="is-empty" data-day="월, 목"><span class="visually-hidden">수업 없음</span></td>
-                  <td data-day="화, 금"><span class="class-name">생명과학</span><span class="class-meta caption"><span class="grade">예비고2</span>한정환 선생님</span></td>
-                  <td class="is-empty" data-day="수, 토"><span class="visually-hidden">수업 없음</span></td>
+                  <th scope="row" class="tt-when"><span class="tt-day">수</span> <span class="tt-time">16:30 ~ 19:30</span></th>
+                  <td class="tt-name">물리학 내신반</td>
+                  <td class="tt-teacher">이정아 선생님</td>
+                  <td class="tt-target"><span class="tt-pill caption">고2</span></td>
+                  <td class="tt-kind">내신반</td>
                 </tr>
                 <tr>
-                  <th scope="row" class="label">19:00 ~ 20:40</th>
-                  <td data-day="월, 목"><span class="class-name">세포와 물질대사, 생물의 유전</span><span class="class-meta caption"><span class="grade">예비고3</span>한정환 선생님</span></td>
-                  <td data-day="화, 금"><span class="class-name">물질과 에너지, 화학 반응의 세계</span><span class="class-meta caption"><span class="grade">예비고3</span>송진화 선생님</span></td>
-                  <td class="is-empty" data-day="수, 토"><span class="visually-hidden">수업 없음</span></td>
+                  <th scope="row" class="tt-when"><span class="tt-day">목</span> <span class="tt-time">20:00 ~ 23:00</span></th>
+                  <td class="tt-name">물리학</td>
+                  <td class="tt-teacher">박기현 선생님</td>
+                  <td class="tt-target"></td>
+                  <td class="tt-kind">정규 · 8주 완성 1회독</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">금</span> <span class="tt-time">16:30 ~ 19:30</span></th>
+                  <td class="tt-name">물리학 내신반</td>
+                  <td class="tt-teacher">이정아 선생님</td>
+                  <td class="tt-target"><span class="tt-pill caption">고2</span></td>
+                  <td class="tt-kind">내신반</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">토</span> <span class="tt-time">13:00 ~ 16:00</span></th>
+                  <td class="tt-name">물리학</td>
+                  <td class="tt-teacher">윤상이 선생님</td>
+                  <td class="tt-target"><span class="tt-pill caption">고2</span></td>
+                  <td class="tt-kind">정규 · 8주 완성 1회독</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">토</span> <span class="tt-time">16:00 ~ 19:00</span></th>
+                  <td class="tt-name">물리학 내신반</td>
+                  <td class="tt-teacher">이정아 선생님</td>
+                  <td class="tt-target"><span class="tt-pill caption">고2</span></td>
+                  <td class="tt-kind">내신반</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">토</span> <span class="tt-time">19:00 ~ 22:00</span></th>
+                  <td class="tt-name">물리학 특강</td>
+                  <td class="tt-teacher">송진화 원장</td>
+                  <td class="tt-target"></td>
+                  <td class="tt-kind">특강 · 주 1회</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">일</span> <span class="tt-time">9:00 ~ 12:00</span></th>
+                  <td class="tt-name">물리학 (레벨별)</td>
+                  <td class="tt-teacher">윤상이 선생님</td>
+                  <td class="tt-target"><span class="tt-pill caption">고2</span></td>
+                  <td class="tt-kind">정규 · 8주 완성 1회독</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">일</span> <span class="tt-time">9:00 ~ 12:00</span></th>
+                  <td class="tt-name">물리학 (레벨별)</td>
+                  <td class="tt-teacher">박기현 선생님</td>
+                  <td class="tt-target"><span class="tt-pill caption">고2</span></td>
+                  <td class="tt-kind">정규 · 8주 완성 1회독</td>
+                </tr>
+              </tbody>
+            </table>
+            <table class="tt">
+              <caption class="label strong">역학과 에너지<span class="tt-count">2개 반</span></caption>
+              <thead>
+                <tr class="label">
+                  <th scope="col">요일과 시간</th>
+                  <th scope="col">수업</th>
+                  <th scope="col">선생님</th>
+                  <th scope="col">대상</th>
+                  <th scope="col">구분</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">화</span> <span class="tt-time">16:00 ~ 19:00</span></th>
+                  <td class="tt-name">역학과 에너지 특강</td>
+                  <td class="tt-teacher">윤상이 선생님</td>
+                  <td class="tt-target"><span class="tt-pill caption">무학년</span></td>
+                  <td class="tt-kind">특강 · 주 1회</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">일</span> <span class="tt-time">13:00 ~ 16:00</span></th>
+                  <td class="tt-name">역학과 에너지</td>
+                  <td class="tt-teacher">윤상이 선생님</td>
+                  <td class="tt-target"><span class="tt-pill caption">고2·3</span></td>
+                  <td class="tt-kind">정규 · 8주 완성 1회독</td>
+                </tr>
+              </tbody>
+            </table>
+            <table class="tt">
+              <caption class="label strong">전자기와 양자<span class="tt-count">3개 반</span></caption>
+              <thead>
+                <tr class="label">
+                  <th scope="col">요일과 시간</th>
+                  <th scope="col">수업</th>
+                  <th scope="col">선생님</th>
+                  <th scope="col">대상</th>
+                  <th scope="col">구분</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">목</span> <span class="tt-time">16:00 ~ 19:00</span></th>
+                  <td class="tt-name">전자기와 양자 특강</td>
+                  <td class="tt-teacher">윤상이 선생님</td>
+                  <td class="tt-target"><span class="tt-pill caption">무학년</span></td>
+                  <td class="tt-kind">특강 · 주 1회</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">토</span> <span class="tt-time">9:00 ~ 12:00</span></th>
+                  <td class="tt-name">전자기와 양자</td>
+                  <td class="tt-teacher">윤상이 선생님</td>
+                  <td class="tt-target"><span class="tt-pill caption">고2·3</span></td>
+                  <td class="tt-kind">정규 · 8주 완성 1회독</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">일</span> <span class="tt-time">16:00 ~ 19:00</span></th>
+                  <td class="tt-name">전자기와 양자</td>
+                  <td class="tt-teacher">윤상이 선생님</td>
+                  <td class="tt-target"><span class="tt-pill caption">고2·3</span></td>
+                  <td class="tt-kind">정규 · 8주 완성 1회독</td>
                 </tr>
               </tbody>
             </table>
           </div>
+          <div class="tt-panel" data-subject="chemistry">
+            <h3 class="tt-subject heading strong">화학</h3>
+            <table class="tt">
+              <caption class="label strong">화학<span class="tt-count">6개 반</span></caption>
+              <thead>
+                <tr class="label">
+                  <th scope="col">요일과 시간</th>
+                  <th scope="col">수업</th>
+                  <th scope="col">선생님</th>
+                  <th scope="col">대상</th>
+                  <th scope="col">구분</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">월, 금</span> <span class="tt-time">16:00 ~ 19:00</span></th>
+                  <td class="tt-name">화학 특강</td>
+                  <td class="tt-teacher">송진화 원장</td>
+                  <td class="tt-target"></td>
+                  <td class="tt-kind">방학 특강 · 주 2회</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">화, 목</span> <span class="tt-time">9:00 ~ 12:00</span></th>
+                  <td class="tt-name">화학 특강</td>
+                  <td class="tt-teacher">송진화 원장</td>
+                  <td class="tt-target"></td>
+                  <td class="tt-kind">방학 특강 · 주 2회</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">화</span> <span class="tt-time">20:30 ~ 23:30</span></th>
+                  <td class="tt-name">화학</td>
+                  <td class="tt-teacher">송진화 원장</td>
+                  <td class="tt-target"></td>
+                  <td class="tt-kind">정규 · 8주 완성 1회독</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">토</span> <span class="tt-time">13:00 ~ 16:00</span></th>
+                  <td class="tt-name">화학</td>
+                  <td class="tt-teacher">송진화 원장</td>
+                  <td class="tt-target"></td>
+                  <td class="tt-kind">정규 · 8주 완성 1회독</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">토</span> <span class="tt-time">19:00 ~ 22:00</span></th>
+                  <td class="tt-name">화학</td>
+                  <td class="tt-teacher">한정환 선생님</td>
+                  <td class="tt-target"><span class="tt-pill caption">고2</span></td>
+                  <td class="tt-kind">정규 · 8주 완성 1회독</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">일</span> <span class="tt-time">13:00 ~ 16:00</span></th>
+                  <td class="tt-name">화학</td>
+                  <td class="tt-teacher">송진화 원장</td>
+                  <td class="tt-target"></td>
+                  <td class="tt-kind">정규 · 8주 완성 1회독</td>
+                </tr>
+              </tbody>
+            </table>
+            <table class="tt">
+              <caption class="label strong">물질과 에너지<span class="tt-count">2개 반</span></caption>
+              <thead>
+                <tr class="label">
+                  <th scope="col">요일과 시간</th>
+                  <th scope="col">수업</th>
+                  <th scope="col">선생님</th>
+                  <th scope="col">대상</th>
+                  <th scope="col">구분</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">목</span> <span class="tt-time">20:00 ~ 23:00</span></th>
+                  <td class="tt-name">물질과 에너지</td>
+                  <td class="tt-teacher">송진화 원장</td>
+                  <td class="tt-target"></td>
+                  <td class="tt-kind">정규 · 8주 완성 1회독</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">토</span> <span class="tt-time">9:00 ~ 12:00</span></th>
+                  <td class="tt-name">물질과 에너지</td>
+                  <td class="tt-teacher">송진화 원장</td>
+                  <td class="tt-target"></td>
+                  <td class="tt-kind">정규 · 8주 완성 1회독</td>
+                </tr>
+              </tbody>
+            </table>
+            <table class="tt">
+              <caption class="label strong">화학반응의 세계<span class="tt-count">3개 반</span></caption>
+              <thead>
+                <tr class="label">
+                  <th scope="col">요일과 시간</th>
+                  <th scope="col">수업</th>
+                  <th scope="col">선생님</th>
+                  <th scope="col">대상</th>
+                  <th scope="col">구분</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">토</span> <span class="tt-time">16:00 ~ 19:00</span></th>
+                  <td class="tt-name">화학반응의 세계</td>
+                  <td class="tt-teacher">송진화 원장</td>
+                  <td class="tt-target"></td>
+                  <td class="tt-kind">정규 · 8주 완성 1회독</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">일</span> <span class="tt-time">13:00 ~ 16:00</span></th>
+                  <td class="tt-name">화학반응의 세계</td>
+                  <td class="tt-teacher">한정환 선생님</td>
+                  <td class="tt-target"><span class="tt-pill caption">고2·3</span></td>
+                  <td class="tt-kind">정규 · 8주 완성 1회독</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">일</span> <span class="tt-time">19:00 ~ 22:00</span></th>
+                  <td class="tt-name">화학반응의 세계</td>
+                  <td class="tt-teacher">송진화 원장</td>
+                  <td class="tt-target"></td>
+                  <td class="tt-kind">정규 · 8주 완성 1회독</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tt-panel" data-subject="biology">
+            <h3 class="tt-subject heading strong">생명과학</h3>
+            <table class="tt">
+              <caption class="label strong">생명과학<span class="tt-count">3개 반</span></caption>
+              <thead>
+                <tr class="label">
+                  <th scope="col">요일과 시간</th>
+                  <th scope="col">수업</th>
+                  <th scope="col">선생님</th>
+                  <th scope="col">대상</th>
+                  <th scope="col">구분</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">화</span> <span class="tt-time">19:00 ~ 22:00</span></th>
+                  <td class="tt-name">예비 고2 생명과학 특강</td>
+                  <td class="tt-teacher">한정환 선생님</td>
+                  <td class="tt-target"></td>
+                  <td class="tt-kind">특강 · 주 1회</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">토</span> <span class="tt-time">16:00 ~ 19:00</span></th>
+                  <td class="tt-name">생명과학</td>
+                  <td class="tt-teacher">한정환 선생님</td>
+                  <td class="tt-target"><span class="tt-pill caption">고2</span></td>
+                  <td class="tt-kind">정규 · 8주 완성 1회독</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">일</span> <span class="tt-time">19:00 ~ 22:00</span></th>
+                  <td class="tt-name">생명과학</td>
+                  <td class="tt-teacher">한정환 선생님</td>
+                  <td class="tt-target"><span class="tt-pill caption">고2</span></td>
+                  <td class="tt-kind">정규 · 8주 완성 1회독</td>
+                </tr>
+              </tbody>
+            </table>
+            <table class="tt">
+              <caption class="label strong">생물의 유전<span class="tt-count">3개 반</span></caption>
+              <thead>
+                <tr class="label">
+                  <th scope="col">요일과 시간</th>
+                  <th scope="col">수업</th>
+                  <th scope="col">선생님</th>
+                  <th scope="col">대상</th>
+                  <th scope="col">구분</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">목</span> <span class="tt-time">19:00 ~ 22:00</span></th>
+                  <td class="tt-name">예비 고3 생물의 유전 특강</td>
+                  <td class="tt-teacher">한정환 선생님</td>
+                  <td class="tt-target"></td>
+                  <td class="tt-kind">특강 · 주 1회</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">토</span> <span class="tt-time">13:00 ~ 16:00</span></th>
+                  <td class="tt-name">생물의 유전</td>
+                  <td class="tt-teacher">한정환 선생님</td>
+                  <td class="tt-target"><span class="tt-pill caption">고2·3</span></td>
+                  <td class="tt-kind">정규 · 8주 완성 1회독</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">일</span> <span class="tt-time">9:00 ~ 12:00</span></th>
+                  <td class="tt-name">생물의 유전</td>
+                  <td class="tt-teacher">한정환 선생님</td>
+                  <td class="tt-target"><span class="tt-pill caption">고2·3</span></td>
+                  <td class="tt-kind">정규 · 8주 완성 1회독</td>
+                </tr>
+              </tbody>
+            </table>
+            <table class="tt">
+              <caption class="label strong">세포와 물질대사<span class="tt-count">1개 반</span></caption>
+              <thead>
+                <tr class="label">
+                  <th scope="col">요일과 시간</th>
+                  <th scope="col">수업</th>
+                  <th scope="col">선생님</th>
+                  <th scope="col">대상</th>
+                  <th scope="col">구분</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">일</span> <span class="tt-time">16:00 ~ 19:00</span></th>
+                  <td class="tt-name">세포와 물질대사</td>
+                  <td class="tt-teacher">한정환 선생님</td>
+                  <td class="tt-target"><span class="tt-pill caption">고3</span></td>
+                  <td class="tt-kind">정규 · 8주 완성 1회독</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tt-panel" data-subject="integrated">
+            <h3 class="tt-subject heading strong">통합과학</h3>
+            <table class="tt">
+              <caption class="label strong">통합과학<span class="tt-count">14개 반</span></caption>
+              <thead>
+                <tr class="label">
+                  <th scope="col">요일과 시간</th>
+                  <th scope="col">수업</th>
+                  <th scope="col">선생님</th>
+                  <th scope="col">대상</th>
+                  <th scope="col">구분</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">월</span> <span class="tt-time">12:00 ~ 15:00</span></th>
+                  <td class="tt-name">통합과학 내신기출 유사유형 분석반</td>
+                  <td class="tt-teacher">송진화 원장</td>
+                  <td class="tt-target"></td>
+                  <td class="tt-kind">내신대비 개념+문풀</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">월</span> <span class="tt-time">19:00 ~ 22:00</span></th>
+                  <td class="tt-name">28학년도 통합과학 수능 문제풀이반</td>
+                  <td class="tt-teacher">송진화 원장</td>
+                  <td class="tt-target"></td>
+                  <td class="tt-kind">수능대비 문풀</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">화</span> <span class="tt-time">12:00 ~ 15:00</span></th>
+                  <td class="tt-name">28학년도 통합과학 수능 유형분석반</td>
+                  <td class="tt-teacher">송진화 원장</td>
+                  <td class="tt-target"></td>
+                  <td class="tt-kind">수능대비 문풀</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">화</span> <span class="tt-time">16:00 ~ 19:00</span></th>
+                  <td class="tt-name">통합과학 과목별 4주 완성<span class="tt-note caption">1월 생명과학, 2월 물리학</span></td>
+                  <td class="tt-teacher">송진화 원장</td>
+                  <td class="tt-target"></td>
+                  <td class="tt-kind">수능대비 개념</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">화</span> <span class="tt-time">16:30 ~ 19:30</span></th>
+                  <td class="tt-name">고1 통합과학</td>
+                  <td class="tt-teacher">김민지 선생님</td>
+                  <td class="tt-target"></td>
+                  <td class="tt-kind">내신반</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">수, 금</span> <span class="tt-time">13:30 ~ 16:30</span></th>
+                  <td class="tt-name">통합과학 방학특강</td>
+                  <td class="tt-teacher">이정아 선생님</td>
+                  <td class="tt-target"></td>
+                  <td class="tt-kind">방학 특강 · 주 2회</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">목</span> <span class="tt-time">12:00 ~ 15:00</span></th>
+                  <td class="tt-name">통합과학 내신기출 유사유형 분석반</td>
+                  <td class="tt-teacher">송진화 원장</td>
+                  <td class="tt-target"></td>
+                  <td class="tt-kind">내신대비 개념+문풀</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">목</span> <span class="tt-time">16:00 ~ 19:00</span></th>
+                  <td class="tt-name">통합과학 과목별 4주 완성<span class="tt-note caption">1월 화학, 2월 지구과학</span></td>
+                  <td class="tt-teacher">송진화 원장</td>
+                  <td class="tt-target"></td>
+                  <td class="tt-kind">수능대비 개념</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">금</span> <span class="tt-time">12:00 ~ 15:00</span></th>
+                  <td class="tt-name">28학년도 통합과학 수능 유형분석반</td>
+                  <td class="tt-teacher">송진화 원장</td>
+                  <td class="tt-target"></td>
+                  <td class="tt-kind">수능대비 문풀</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">금</span> <span class="tt-time">19:00 ~ 22:00</span></th>
+                  <td class="tt-name">통합과학 기출문제 풀이반</td>
+                  <td class="tt-teacher">송진화 원장</td>
+                  <td class="tt-target"></td>
+                  <td class="tt-kind">내신대비 개념+문풀</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">일</span> <span class="tt-time">9:00 ~ 12:00</span></th>
+                  <td class="tt-name">통합과학 내신기출 유사유형 분석반</td>
+                  <td class="tt-teacher">송진화 원장</td>
+                  <td class="tt-target"></td>
+                  <td class="tt-kind">내신대비 개념+문풀</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">일</span> <span class="tt-time">9:00 ~ 12:00</span></th>
+                  <td class="tt-name">통합과학 문제풀이반</td>
+                  <td class="tt-teacher">이정아 선생님</td>
+                  <td class="tt-target"></td>
+                  <td class="tt-kind">내신반</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">일</span> <span class="tt-time">16:00 ~ 19:00</span></th>
+                  <td class="tt-name">28학년도 통합과학 수능 유형분석반</td>
+                  <td class="tt-teacher">송진화 원장</td>
+                  <td class="tt-target"></td>
+                  <td class="tt-kind">수능대비 문풀</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">일</span> <span class="tt-time">16:00 ~ 19:00</span></th>
+                  <td class="tt-name">통합과학 내신반</td>
+                  <td class="tt-teacher">이정아 선생님</td>
+                  <td class="tt-target"><span class="tt-pill caption">고1</span></td>
+                  <td class="tt-kind">내신반</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tt-panel" data-subject="middle">
+            <h3 class="tt-subject heading strong">중등 과학</h3>
+            <table class="tt">
+              <caption class="label strong">중등 과학<span class="tt-count">12개 반</span></caption>
+              <thead>
+                <tr class="label">
+                  <th scope="col">요일과 시간</th>
+                  <th scope="col">수업</th>
+                  <th scope="col">선생님</th>
+                  <th scope="col">대상</th>
+                  <th scope="col">구분</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">화, 목</span> <span class="tt-time">9:30 ~ 12:30</span></th>
+                  <td class="tt-name">중2 과정 방학특강</td>
+                  <td class="tt-teacher">이정아 선생님</td>
+                  <td class="tt-target"></td>
+                  <td class="tt-kind">방학 특강 · 주 2회</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">화, 목</span> <span class="tt-time">13:30 ~ 16:30</span></th>
+                  <td class="tt-name">중3 과정 방학특강</td>
+                  <td class="tt-teacher">이정아 선생님</td>
+                  <td class="tt-target"></td>
+                  <td class="tt-kind">방학 특강 · 주 2회</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">화</span> <span class="tt-time">19:30 ~ 22:30</span></th>
+                  <td class="tt-name">중3 내신대비반</td>
+                  <td class="tt-teacher">김민지 선생님</td>
+                  <td class="tt-target"></td>
+                  <td class="tt-kind">중등 선행·내신</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">수, 금</span> <span class="tt-time">9:30 ~ 12:30</span></th>
+                  <td class="tt-name">중3 과정 방학특강</td>
+                  <td class="tt-teacher">이정아 선생님</td>
+                  <td class="tt-target"></td>
+                  <td class="tt-kind">방학 특강 · 주 2회</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">토</span> <span class="tt-time">9:00 ~ 12:00</span></th>
+                  <td class="tt-name">중3-2 시작반</td>
+                  <td class="tt-teacher">이정아 선생님</td>
+                  <td class="tt-target"></td>
+                  <td class="tt-kind">중등 선행·내신</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">토</span> <span class="tt-time">9:00 ~ 12:00</span></th>
+                  <td class="tt-name">중2 선행반</td>
+                  <td class="tt-teacher">김민지 선생님</td>
+                  <td class="tt-target"><span class="tt-pill caption">예비중2</span></td>
+                  <td class="tt-kind">중등 선행·내신</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">토</span> <span class="tt-time">12:00 ~ 15:00</span></th>
+                  <td class="tt-name">중3 선행반 A</td>
+                  <td class="tt-teacher">김민지 선생님</td>
+                  <td class="tt-target"><span class="tt-pill caption">예비중3</span></td>
+                  <td class="tt-kind">중등 선행·내신</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">토</span> <span class="tt-time">13:00 ~ 16:00</span></th>
+                  <td class="tt-name">중1 시작반</td>
+                  <td class="tt-teacher">이정아 선생님</td>
+                  <td class="tt-target"></td>
+                  <td class="tt-kind">중등 선행·내신</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">토</span> <span class="tt-time">15:00 ~ 18:00</span></th>
+                  <td class="tt-name">중등 통합과학 선행반</td>
+                  <td class="tt-teacher">김민지 선생님</td>
+                  <td class="tt-target"><span class="tt-pill caption">중2~3</span></td>
+                  <td class="tt-kind">중등 선행·내신</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">일</span> <span class="tt-time">9:00 ~ 12:00</span></th>
+                  <td class="tt-name">중3 선행반 B</td>
+                  <td class="tt-teacher">김민지 선생님</td>
+                  <td class="tt-target"><span class="tt-pill caption">예비중3</span></td>
+                  <td class="tt-kind">중등 선행·내신</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">일</span> <span class="tt-time">12:00 ~ 15:00</span></th>
+                  <td class="tt-name">중3 선행반 C</td>
+                  <td class="tt-teacher">김민지 선생님</td>
+                  <td class="tt-target"><span class="tt-pill caption">중3-2 → 통합과학Ⅰ</span></td>
+                  <td class="tt-kind">중등 선행·내신</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="tt-when"><span class="tt-day">일</span> <span class="tt-time">13:00 ~ 16:00</span></th>
+                  <td class="tt-name">중3-1 시작반</td>
+                  <td class="tt-teacher">이정아 선생님</td>
+                  <td class="tt-target"></td>
+                  <td class="tt-kind">중등 선행·내신</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <dl class="notes tt-legend">
+            <div>
+              <dt class="label strong">방학 특강 · 주 2회</dt>
+              <dd class="body subtle">방학에만 여는 주 2회 수업이에요. 학기 중에는 열리지 않아요.</dd>
+            </div>
+            <div>
+              <dt class="label strong">특강 · 주 1회</dt>
+              <dd class="body subtle">한 주에 한 번 여는 특강이에요.</dd>
+            </div>
+            <div>
+              <dt class="label strong">정규 · 8주 완성 1회독</dt>
+              <dd class="body subtle">두 달(8주) 동안 과목 전 범위를 한 번 끝내는 정규반이에요.</dd>
+            </div>
+            <div>
+              <dt class="label strong">같은 수업이 여러 시간에 있을 때</dt>
+              <dd class="body subtle">
+                그중 한 시간을 골라 들어요. 수업 문의는
+                <a class="tel" href="tel:010-6482-2526">010-6482-2526</a>으로 주세요.
+              </dd>
+            </div>
+          </dl>
         </div>
       </section>
 
@@ -631,6 +1211,6 @@
         update();
       })();
     </script>
-    <script src="/assets/consult.js" defer></script>
+    <script src="/assets/consult.js?v=20261202b" defer></script>
   </body>
 </html>

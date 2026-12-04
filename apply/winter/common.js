@@ -14,7 +14,8 @@
       OTHER: "기타",
     },
     course: { BASIC: "베이직 코스", PREMIUM: "프리미엄 코스" },
-    tablet: { OWN: "본인 태블릿 지참", RENTAL: "대여 희망" },
+    // 태블릿 대여는 하지 않는다(2026-12-02). RENTAL 은 예전 이름을 그대로 둔 값이고 뜻은 "태블릿 없음"이다.
+    tablet: { OWN: "태블릿 있음", RENTAL: "태블릿 없음" },
   };
 
   function escapeHtml(value) {
