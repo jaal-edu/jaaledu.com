@@ -1255,73 +1255,6 @@ td:first-child {
   padding-top: 20px;
 }
 
-/* 단과 시간표 */
-
-.classes {
-  margin-top: 56px;
-}
-
-.classes-head {
-  max-width: 640px;
-  margin-bottom: 20px;
-}
-
-.classes-head .body {
-  margin-top: 8px;
-}
-
-.timetable {
-  table-layout: fixed;
-  border-top: 1px solid var(--line);
-  font-size: inherit;
-}
-
-.timetable th,
-.timetable td {
-  padding: 16px 16px 16px 0;
-  vertical-align: top;
-}
-
-.timetable thead th:first-child,
-.timetable tbody th {
-  width: 148px;
-}
-
-.timetable tbody th {
-  color: var(--text);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-.timetable td:first-child {
-  font-weight: inherit;
-}
-
-.class-name {
-  display: block;
-  font-size: 17px;
-  line-height: 1.45;
-  font-weight: 600;
-}
-
-.class-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 8px;
-  margin-top: 6px;
-  color: var(--text-muted);
-}
-
-.grade {
-  padding: 1px 8px;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-weight: 600;
-  white-space: nowrap;
-}
-
 @media (max-width: 767px) {
   .notes > div {
     grid-template-columns: 1fr;
@@ -1329,53 +1262,6 @@ td:first-child {
 
   .info-wide > div {
     grid-template-columns: 104px minmax(0, 1fr);
-  }
-
-  /* 좁은 화면에서는 시간마다 한 묶음으로 풀고, 요일을 칸 앞에 적는다. 빈 칸은 감춘다. */
-  .timetable,
-  .timetable tbody,
-  .timetable tr,
-  .timetable th,
-  .timetable td {
-    display: block;
-    width: auto;
-  }
-
-  .timetable thead,
-  .timetable .is-empty {
-    display: none;
-  }
-
-  .timetable tbody tr {
-    padding: 16px 0;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .timetable tbody th,
-  .timetable td {
-    padding: 0;
-    border: 0;
-  }
-
-  .timetable tbody th {
-    width: auto;
-    margin-bottom: 4px;
-  }
-
-  .timetable td {
-    display: grid;
-    grid-template-columns: 56px minmax(0, 1fr);
-    column-gap: 12px;
-    padding-top: 10px;
-  }
-
-  .timetable td::before {
-    content: attr(data-day);
-    grid-row: span 2;
-    padding-top: 2px;
-    color: var(--text-muted);
-    font-size: 15px;
-    font-weight: 500;
   }
 }
 
