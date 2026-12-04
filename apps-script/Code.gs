@@ -27,7 +27,8 @@ const WINTER_GRADES = { HIGH_1: "고1", HIGH_2: "고2", HIGH_3: "고3" };
 const WINTER_RELATIONS = { FATHER: "부", MOTHER: "모", OTHER: "기타" };
 const WINTER_REFERRALS = { ACQUAINTANCE: "지인", SMS: "문자", INSTAGRAM: "인스타그램", BLOG: "블로그", BANNER: "현수막/배너", OTHER: "기타" };
 const WINTER_COURSES = ["BASIC", "PREMIUM"];
-const WINTER_TABLETS = { OWN: "본인 태블릿 지참", RENTAL: "대여 희망" };
+// 태블릿 대여는 하지 않는다(2026-12-02). RENTAL 은 폼이 "없음"을 고르면 보내는 값이다.
+const WINTER_TABLETS = { OWN: "있음", RENTAL: "없음" };
 
 // 윈터스쿨 탭은 보유 기간으로 자동 삭제하지 않는다(등록한 학생의 서류다). 등록하지 않은 접수는 종강 뒤 직원이 지운다.
 const WINTER_FORM = {
