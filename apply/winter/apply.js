@@ -164,8 +164,6 @@
     if (target === 2) {
       need("course", a.course, "코스를 선택해 주십시오.");
       need("tablet", a.tablet, "태블릿이 있는지 선택해 주십시오.");
-      if (a.tablet === "OWN")
-        need("tabletModel", a.tabletModel, "태블릿 기종을 선택해 주십시오.");
       need(
         "startOn",
         !a.startOn || (a.startOn >= config.period.startOn && a.startOn <= config.period.endOn),
@@ -264,6 +262,7 @@
       (errors[field] ? ' aria-describedby="error-' + field + '"' : "") +
       '><legend class="label">' +
       e(label) +
+      (o.optional ? '<span class="optional">선택</span>' : "") +
       "</legend>" +
       (o.hint ? '<p class="hint">' + e(o.hint) + "</p>" : "") +
       '<div class="choices' +
@@ -565,8 +564,10 @@
             config.tabletModels.map(function (model) {
               return { value: model, label: model };
             }),
+            { optional: true },
           )
         : "") +
+      (answers.tablet === "RENTAL" ? '<p class="notice">' + e(config.tabletNoneNote) + "</p>" : "") +
       '<div class="field"><label class="label" for="f-requestNote">학습 관련 요청 사항<span class="optional">선택</span></label>' +
       '<textarea id="f-requestNote" data-field="requestNote" maxlength="1000">' +
       e(answers.requestNote) +
@@ -576,8 +577,7 @@
 
   function stepFee() {
     const notes = [
-      "예상 금액이며 확정 금액은 결제 안내에서 알려 드립니다.",
-      "스터디카페 이용료와 학원 교습비는 사업장이 달라 따로 결제하고 영수증도 따로 발행합니다.",
+      "예상 금액이며 실제 요금은 개별로 안내드립니다.",
       "정규수업 등록생 할인과 형제·자매 할인은 중복되지 않으며, 1인 최대 월 " +
         W.won(config.fees.discountMonthly) +
         "입니다. 학원 교습비에는 할인이 없습니다.",
@@ -684,7 +684,7 @@
           return row(c.title, answers.consents[c.code] ? "동의" : "동의하지 않음");
         })
         .join("") +
-      '</dl><p class="hint">금액은 예상 금액이며 사업장별로 따로 결제합니다.</p></div>' +
+      '</dl><p class="hint">예상 금액이며 실제 요금은 개별로 안내드립니다.</p></div>' +
       textField("guardianSignatureName", "보호자 이름", {
         maxlength: 50,
         hint: "기본 정보에 입력한 보호자 성함과 같게 입력해 주십시오.",
@@ -736,7 +736,7 @@
       row("서명", "보호자 " + e(a.guardianSignatureName) + ", 학생 " + e(a.studentSignatureName)) +
       "</dl></div>" +
       W.feeHtml(a.fee, config.businesses, a.electiveNames.length > 0) +
-      '<p class="hint">예상 금액이며 확정 금액은 결제 안내에서 알려 드립니다.</p>' +
+      '<p class="hint">예상 금액이며 실제 요금은 개별로 안내드립니다.</p>' +
       '<div class="card"><h2 class="card-title">동의 기록</h2><p class="hint">약관 버전 ' +
       e(a.termsVersion) +
       '</p><dl class="summary-list">' +
