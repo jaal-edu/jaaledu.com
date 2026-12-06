@@ -664,3 +664,20 @@ dl {
     padding: 0;
   }
 }
+
+/* 선택에 따라 나오는 안내(태블릿 없음). */
+.notice {
+  margin: 12px 0 24px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--tan-soft);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* 일과표: 시간과 구분이 줄바꿈되지 않게 한다. */
+.schedule th:nth-child(-n + 2),
+.schedule td:nth-child(-n + 2) {
+  white-space: nowrap;
+}
