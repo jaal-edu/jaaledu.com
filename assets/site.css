@@ -246,6 +246,122 @@ img {
   }
 }
 
+/* 좁은 화면의 접는 메뉴. nav.js 가 has-menu 를 붙였을 때만 접는다.
+   펼친 판은 머리 바로 아래에 붙고, 줄 높이는 손가락으로 누르기 좋게 48px 이다. */
+
+.menu-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  padding: 10px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.menu-toggle svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.menu-toggle .menu-close,
+.is-open .menu-toggle .menu-open {
+  display: none;
+}
+
+.is-open .menu-toggle .menu-close {
+  display: inline;
+}
+
+@media (max-width: 1023px) {
+  .has-menu .menu-toggle:not([hidden]) {
+    display: block;
+  }
+
+  .has-menu .site-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 16px 16px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 24px 40px -28px rgb(0 40 70 / 0.35);
+  }
+
+  .has-menu.is-open .site-nav {
+    display: flex;
+  }
+
+  .has-menu .site-nav a,
+  .has-menu .site-nav .wide-only,
+  .has-menu .site-nav .optional {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 8px;
+    font-size: 17px;
+    color: var(--text);
+  }
+
+  .has-menu .site-nav a + a {
+    border-top: 1px solid var(--line);
+  }
+}
+
+/* 좁은 화면 아래에 붙는 신청 단추. 상담 신청 구획에 닿으면 내려간다. */
+
+.cta-bar {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .cta-bar:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 8px;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 9;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: saturate(160%) blur(12px);
+    -webkit-backdrop-filter: saturate(160%) blur(12px);
+    border-top: 1px solid var(--line);
+    transition:
+      transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+      visibility 0.3s;
+  }
+
+  .cta-bar .button {
+    justify-content: center;
+  }
+
+  .cta-bar.is-away {
+    transform: translateY(100%);
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-bar:not([hidden]) {
+    transition: none;
+  }
+}
+
 /* 단추 */
 
 .button {
@@ -305,8 +421,33 @@ img {
   width: 100%;
 }
 
+/* 모집 중인 과정을 알리는 표지. 누르면 그 구획으로 간다. */
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  margin-bottom: 20px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
 .hero .display {
   margin-bottom: 20px;
+}
+
+.hero-more {
+  margin-top: 20px;
+}
+
+.hero-more a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .hero .body {
