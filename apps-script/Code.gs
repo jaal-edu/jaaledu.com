@@ -40,8 +40,8 @@ const WINTER_FORM = {
     "학생 이름", "학교", "학년", "생년월일", "학생 연락처", "학생 이메일",
     "보호자 성함", "관계", "보호자 연락처", "알림톡 번호", "주소",
     "정규수업 수강", "형제자매 등록", "형제자매 이름", "알게 된 경로",
-    "코스", "단과 수업", "태블릿", "태블릿 기종", "시작 희망일", "요청 사항",
-    "스터디카페 예상 금액", "학원 예상 금액", "단과 수강료",
+    "코스", "태블릿", "태블릿 기종", "요청 사항",
+    "스터디카페 예상 금액", "학원 예상 금액",
     "동의한 항목", "동의하지 않은 항목", "동의 기록", "보호자 서명", "학생 서명", "약관 버전",
   ],
   summary: (d) => `접수 번호: ${d.receiptNumber}\n학년: ${d.grade}\n코스: ${d.courseName}`,
@@ -149,7 +149,6 @@ function handleWinter(input) {
     agreed: !!(c && c.agreed === true),
     at: text(c && c.at, 30),
   }));
-  const electives = (Array.isArray(input.electiveNames) ? input.electiveNames : []).slice(0, 10).map((name) => text(name, 40)).filter(Boolean);
 
   const d = {
     studentName: text(input.studentName, 50),
@@ -169,10 +168,8 @@ function handleWinter(input) {
     referral: WINTER_REFERRALS[input.referral] || "",
     course: WINTER_COURSES.includes(input.course) ? input.course : "",
     courseName: text(input.courseName, 40),
-    electives: electives,
     tablet: WINTER_TABLETS[input.tablet] || "",
     tabletModel: text(input.tabletModel, 60),
-    startOn: day(input.startOn),
     requestNote: text(input.requestNote, 1000),
     guardianSignatureName: text(input.guardianSignatureName, 50),
     studentSignatureName: text(input.studentSignatureName, 50),
@@ -213,9 +210,8 @@ function handleWinter(input) {
       d.studentName, d.schoolName, d.grade, d.birthDate, formatPhone(d.studentPhone), d.studentEmail,
       d.guardianName, d.guardianRelation, formatPhone(d.guardianPhone), formatPhone(d.alimtalkPhone), d.address,
       d.regularClass ? "수강 중" : "해당 없음", d.sibling ? "있음" : "없음", d.sibling ? d.siblingName : "", d.referral,
-      d.courseName, d.electives.join(", "), d.tablet, d.tabletModel, d.startOn, d.requestNote,
+      d.courseName, d.tablet, d.tabletModel, d.requestNote,
       won(fee.cafeTotal), won(fee.academyTotal),
-      d.electives.length === 0 ? "" : fee.electiveMonthly == null ? "별도 안내" : won(fee.electiveMonthly),
       consents.filter((c) => c.agreed).map((c) => c.title).join("\n"),
       consents.filter((c) => !c.agreed).map((c) => c.title).join("\n"),
       consents.map((c) => `${c.code}=${c.agreed ? "Y" : "N"}${c.at ? " " + c.at : ""}`).join("\n"),
@@ -264,6 +260,16 @@ function passesCaptcha(token) {
 function sheetFor(form) {
   const book = SpreadsheetApp.getActiveSpreadsheet();
   let sheet = book.getSheetByName(form.sheet);
+  // 칸 구성이 바뀌었으면(머리글이 다르면) 예전 탭은 이름을 바꿔 그대로 두고 새 탭을 만든다. 값이 엉뚱한 칸에 적히지 않게 한다.
+  // 윈터스쿨 탭에만 한다. 머리글 오른쪽에 직원이 더한 칸은 괜찮다.
+  if (sheet && form === WINTER_FORM && sheet.getLastRow() > 0) {
+    const current = sheet.getRange(1, 1, 1, Math.max(sheet.getLastColumn(), form.headers.length)).getValues()[0];
+    const same = form.headers.every((header, i) => current[i] === header);
+    if (!same) {
+      sheet.setName(`${form.sheet} 이전 ${Utilities.formatDate(new Date(), "Asia/Seoul", "MMdd-HHmmss")}`);
+      sheet = null;
+    }
+  }
   if (!sheet) {
     sheet = book.insertSheet(form.sheet);
     sheet.appendRow(form.headers);
