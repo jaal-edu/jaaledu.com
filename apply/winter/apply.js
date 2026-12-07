@@ -223,16 +223,19 @@
   function textField(field, label, options) {
     const o = options || {};
     const value = o.phone ? W.phone(answers[field]) : answers[field];
+    // 브라우저 자동 완성은 칸 id 에 name 이 들어 있으면 이름 칸으로 보고, 나란한 두 칸에 이름과 성을 나눠 넣는다
+    // (학생 이름에 "시연", 학교에 "손", 2026-12-07). 그런 칸은 id 를 따로 준다.
+    const id = o.id || "f-" + field;
     return (
-      '<div class="field"><label class="label" for="f-' +
-      field +
+      '<div class="field"><label class="label" for="' +
+      id +
       '">' +
       e(label) +
       (o.optional ? '<span class="optional">선택</span>' : "") +
       "</label>" +
       (o.hint ? '<p class="hint">' + e(o.hint) + "</p>" : "") +
-      '<input id="f-' +
-      field +
+      '<input id="' +
+      id +
       '" data-field="' +
       field +
       '" type="' +
@@ -412,8 +415,8 @@
   function stepBasic() {
     return (
       '<h1 class="step-title">기본 정보</h1><p class="step-lead">학생과 보호자의 정보를 입력해 주십시오.</p>' +
-      textField("studentName", "학생 이름", { maxlength: 50, autocomplete: "off" }) +
-      textField("schoolName", "학교", { maxlength: 64, placeholder: "예: 자알고등학교" }) +
+      textField("studentName", "학생 이름", { maxlength: 50, autocomplete: "off", id: "f-student" }) +
+      textField("schoolName", "학교", { maxlength: 64, placeholder: "예: 자알고등학교", autocomplete: "off", id: "f-school" }) +
       radioField(
         "grade",
         "학년 (2027년 기준)",
@@ -488,7 +491,7 @@
         ],
         { inline: true },
       ) +
-      (answers.sibling ? textField("siblingName", "형제·자매 이름", { maxlength: 50 }) : "") +
+      (answers.sibling ? textField("siblingName", "형제·자매 이름", { maxlength: 50, autocomplete: "off", id: "f-sibling" }) : "") +
       '<div class="field"><label class="label" for="f-referral">알게 된 경로<span class="optional">선택</span></label><select id="f-referral" data-field="referral">' +
       '<option value="">선택 안 함</option>' +
       Object.keys(W.LABELS.referral)
@@ -687,10 +690,14 @@
       '</dl><p class="hint">예상 금액이며 실제 요금은 개별로 안내드립니다.</p></div>' +
       textField("guardianSignatureName", "보호자 이름", {
         maxlength: 50,
+        autocomplete: "off",
+        id: "f-guardian-sign",
         hint: "기본 정보에 입력한 보호자 성함과 같게 입력해 주십시오.",
       }) +
       textField("studentSignatureName", "학생 이름", {
         maxlength: 50,
+        autocomplete: "off",
+        id: "f-student-sign",
         hint: "학생 본인이 입력해 주십시오.",
       }) +
       consentsOf("SIGN").map(consentHtml).join("") +
