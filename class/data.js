@@ -56,7 +56,8 @@ window.JAAL_CLASSES = [
   {"id": "c54", "subject": "middle", "course": "중등 과학", "days": ["토"], "start": "12:00", "end": "15:00", "name": "중3 선행반 A", "note": "", "teacher": "김민지 선생님", "target": "예비중3", "kind": "중등 선행·내신"},
   {"id": "c55", "subject": "middle", "course": "중등 과학", "days": ["토"], "start": "13:00", "end": "16:00", "name": "중1 시작반", "note": "", "teacher": "이정아 선생님", "target": "", "kind": "중등 선행·내신"},
   {"id": "c56", "subject": "middle", "course": "중등 과학", "days": ["토"], "start": "15:00", "end": "18:00", "name": "중등 통합과학 선행반", "note": "", "teacher": "김민지 선생님", "target": "중2~3", "kind": "중등 선행·내신"},
+  {"id": "c60", "subject": "middle", "course": "중등 과학", "days": ["토"], "start": "19:00", "end": "22:00", "name": "중등 통합과학 선행반", "note": "", "teacher": "김민지 선생님", "target": "중2~3", "kind": "중등 선행·내신"},
   {"id": "c57", "subject": "middle", "course": "중등 과학", "days": ["일"], "start": "9:00", "end": "12:00", "name": "중3 선행반 B", "note": "", "teacher": "김민지 선생님", "target": "예비중3", "kind": "중등 선행·내신"},
-  {"id": "c58", "subject": "middle", "course": "중등 과학", "days": ["일"], "start": "12:00", "end": "15:00", "name": "중3 선행반 C", "note": "", "teacher": "김민지 선생님", "target": "중3-2 → 통합과학Ⅰ", "kind": "중등 선행·내신"},
+  {"id": "c58", "subject": "middle", "course": "중등 과학", "days": ["일"], "start": "12:00", "end": "15:00", "name": "중3 선행반 C", "note": "시간 협의 중", "teacher": "김민지 선생님", "target": "중3-2 → 통합과학Ⅰ", "kind": "중등 선행·내신"},
   {"id": "c59", "subject": "middle", "course": "중등 과학", "days": ["일"], "start": "13:00", "end": "16:00", "name": "중3-1 시작반", "note": "", "teacher": "이정아 선생님", "target": "", "kind": "중등 선행·내신"},
 ];
