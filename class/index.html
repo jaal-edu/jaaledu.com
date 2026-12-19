@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>단과 수업 신청 | 자기주도 알지 자알학원</title>
+    <meta name="description" content="2027년 1학기 단과 수업 시간표에서 듣고 싶은 수업을 눌러 바로 신청하세요." />
+    <link rel="icon" href="/assets/symbol.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/fonts/pretendardvariable-dynamic-subset.css" />
+    <link rel="stylesheet" href="/assets/site.css?v=20261206" />
+    <link rel="stylesheet" href="/class/class.css?v=20261219" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <a class="brand label strong" href="/"><img src="/assets/symbol.svg" alt="" />자알</a>
+        <nav class="site-nav label" aria-label="주요 메뉴">
+          <a class="optional" href="/#classes">수업 안내</a>
+          <a href="/#contact">문의하기</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container cls">
+      <div class="cls-head">
+        <p class="label strong cls-eyebrow">2027년 1학기 · 방학 특강 포함</p>
+        <h1 class="title">단과 수업 신청</h1>
+        <p class="body subtle">시간표에서 듣고 싶은 수업을 누르면 바로 신청할 수 있어요.</p>
+      </div>
+
+      <div class="cls-tabs" role="tablist" aria-label="과목 고르기"></div>
+      <div class="cls-legend caption" aria-hidden="true"></div>
+
+      <div class="cls-grid" role="tabpanel"></div>
+
+      <p class="caption subtle cls-foot">
+        시간표는 수강 인원과 학교 일정에 따라 바뀔 수 있어요. 단과 수업 수강료는 원비와 따로예요. 수업 문의
+        <a href="tel:010-6482-2526">010-6482-2526</a>
+      </p>
+    </main>
+
+    <dialog class="cls-sheet" aria-labelledby="cls-sheet-title">
+      <form class="cls-form" data-endpoint="" data-consent-version="2026-12" novalidate>
+        <div class="cls-sheet-top">
+          <p class="label strong cls-eyebrow">수업 신청</p>
+          <button type="button" class="cls-close" aria-label="닫기">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+        </div>
+        <div class="cls-picked">
+          <h2 class="heading strong" id="cls-sheet-title"></h2>
+          <dl class="cls-facts label"></dl>
+        </div>
+
+        <div class="cls-fields">
+          <div class="field">
+            <label class="label strong" for="cls-name">학생 이름</label>
+            <input id="cls-name" name="name" type="text" autocomplete="off" maxlength="30" required />
+          </div>
+          <div class="field">
+            <label class="label strong" for="cls-grade">학년</label>
+            <select id="cls-grade" name="grade" required>
+              <option value="">골라 주세요</option>
+              <option>예비 중1</option><option>중1</option><option>중2</option><option>중3</option>
+              <option>고1</option><option>고2</option><option>고3</option><option>N수</option>
+            </select>
+          </div>
+          <div class="field field-wide">
+            <label class="label strong" for="cls-phone">보호자 연락처</label>
+            <input id="cls-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13" required />
+          </div>
+          <div class="field field-wide">
+            <label class="label strong" for="cls-message">남기실 말 <span class="subtle">(선택)</span></label>
+            <textarea id="cls-message" name="message" rows="2" maxlength="500"></textarea>
+          </div>
+          <div class="field cls-trap" aria-hidden="true">
+            <label for="cls-website">이 칸은 비워 두세요</label>
+            <input id="cls-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          <label class="cls-check label field-wide">
+            <input type="checkbox" name="privacy" required />
+            <span>개인정보 수집과 이용에 동의해요 <span class="subtle">(필수)</span>. 이름, 학년, 연락처를 수업 신청 확인에 쓰고 1년 뒤 지워요. <a href="/privacy/" target="_blank" rel="noopener">처리방침</a></span>
+          </label>
+        </div>
+
+        <div class="cls-actions">
+          <button type="submit" class="button button-primary label strong">이 수업 신청하기</button>
+          <p class="caption subtle">신청을 받으면 학원에서 연락드려 수강을 확정해요.</p>
+          <p class="caption cls-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+      <div class="cls-done" hidden tabindex="-1">
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M8 12.5l2.8 2.8L16 9.8" /></svg>
+        <h2 class="heading strong">신청을 받았어요</h2>
+        <p class="body cls-done-what"></p>
+        <p class="label subtle">학원에서 적어 주신 번호로 연락드려 수강을 확정할게요.</p>
+        <div class="actions">
+          <button type="button" class="button button-primary label strong cls-more">다른 수업도 신청하기</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script src="/class/data.js?v=20261219"></script>
+    <script src="/class/class.js?v=20261219"></script>
+  </body>
+</html>
