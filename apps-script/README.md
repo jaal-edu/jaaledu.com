@@ -19,7 +19,7 @@
 
 ## 받는 값과 막는 것
 
-- 요청은 JSON 을 `text/plain` 으로 보낸 POST 다. `form` 이 없거나 `consult` 면 상담 신청, `briefing` 이면 설명회 신청(지금 사이트에는 양식이 없다), `winter` 면 윈터스쿨 등록이다.
+- 요청은 JSON 을 `text/plain` 으로 보낸 POST 다. `form` 이 없거나 `consult` 면 상담 신청, `briefing` 이면 설명회 신청(지금 사이트에는 양식이 없다), `class` 면 단과 수업 신청, `winter` 면 윈터스쿨 등록이다.
 - 응답은 `{"ok":true}` 또는 `{"ok":false,"error":"invalid | consent | captcha | busy | server"}` 다.
 - 숨긴 칸(`website`)을 채웠거나 양식이 보인 지 3초 안에 낸 것은 적지 않는다. 같은 연락처는 10분 안에 한 번만 적는다. 한 시간에 60건까지만 받는다.
 - 스크립트 속성 `TURNSTILE_SECRET` 을 넣으면 Cloudflare Turnstile 토큰(`turnstileToken`)도 확인한다. 사이트에 Turnstile 을 붙이지 않았으면 넣지 않는다.
@@ -28,6 +28,13 @@
 ## 개인정보
 
 보유 기간은 접수한 날부터 1년이고(`RETENTION_DAYS`) 처리방침(`privacy/index.html`)과 같아야 한다. 양식의 동의 문구를 고치면 `data-consent-version` 도 올려, 어느 문구에 동의했는지 시트의 "동의문 판" 칸으로 알 수 있게 한다.
+
+## 단과 수업 신청
+
+- 양식은 `/class/` 이고 수업 목록은 `class/data.js` 하나다. 시간표에서 수업 칸을 누르면 그 수업의 신청 창이 열린다. 접수 주소는 `class/index.html` 의 `data-endpoint`(상담 신청과 같은 웹 앱 주소)다.
+- `form` 이 `class` 인 요청은 "단과신청" 탭에 한 줄로 적힌다(탭이 없으면 첫 접수 때 만들어진다). 수업 이름, 요일, 시간, 선생님은 양식이 보낸 글자 그대로 적는다.
+- 같은 연락처라도 수업이 다르면 받는다. 같은 연락처, 같은 수업은 10분 안에 한 번만 적는다.
+- 신청은 자리 확정이 아니다. 학원이 연락해 확정하고 "처리 상태"를 바꾼다. 보유 기간은 상담 신청과 같이 1년이다.
 
 ## 윈터스쿨 등록
 

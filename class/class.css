@@ -2,7 +2,7 @@
    넓은 화면은 7일 표, 좁은 화면은 요일마다 한 묶음으로 쌓는다. 세부 과목의 색은 --hue 하나로 정한다. */
 
 .cls {
-  padding-top: calc(var(--header) + 48px);
+  padding-top: 56px;
   padding-bottom: 96px;
 }
 
@@ -19,13 +19,51 @@
   margin: 4px 0 12px;
 }
 
-.cls-tabs {
+.cls-pick {
+  position: sticky;
+  top: var(--header);
+  z-index: 5;
+  margin: 0 -16px;
+  padding: 10px 16px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.cls-tabs,
+.cls-days {
   display: flex;
   gap: 8px;
-  margin: 0 -16px;
-  padding: 0 16px 4px;
   overflow-x: auto;
   scrollbar-width: none;
+}
+
+.cls-days {
+  display: none;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.cls-daybtn {
+  flex: 1;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.cls-daybtn[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
 .cls-tab {
@@ -73,7 +111,7 @@
   flex-wrap: wrap;
   gap: 6px 16px;
   min-height: 20px;
-  margin: 16px 0 12px;
+  margin: 8px 0 12px;
   color: var(--text-muted);
 }
 
@@ -274,7 +312,8 @@
 /* 좁은 화면: 요일마다 한 묶음 */
 @media (max-width: 900px) {
   .cls {
-    padding-top: calc(var(--header) + 28px);
+    padding-top: 28px;
+    padding-bottom: 64px;
   }
   .cls-grid {
     display: block;
@@ -316,24 +355,42 @@
   }
   .cls-card {
     display: grid;
-    grid-template-columns: 112px 1fr;
+    grid-template-columns: 1fr;
     gap: 2px 12px;
     padding: 14px 14px 14px 18px;
   }
   .cls-time {
-    grid-row: 1 / span 3;
     font-size: 14px;
   }
   .cls-name {
     font-size: 16px;
   }
-  .cls-name,
-  .cls-who,
-  .cls-tags {
-    grid-column: 2;
+  .cls-days {
+    display: flex;
+  }
+  .cls-card {
+    padding-right: 64px;
   }
   .cls-go {
+    top: 50%;
+    bottom: auto;
+    right: 12px;
+    transform: translateY(-50%);
+    padding: 6px 12px;
+    font-size: 13px;
+    opacity: 1;
+  }
+  .cls-grid[data-day] .cls-daygroup {
     display: none;
+  }
+  .cls-grid[data-day="월"] .cls-daygroup[data-day="월"],
+  .cls-grid[data-day="화"] .cls-daygroup[data-day="화"],
+  .cls-grid[data-day="수"] .cls-daygroup[data-day="수"],
+  .cls-grid[data-day="목"] .cls-daygroup[data-day="목"],
+  .cls-grid[data-day="금"] .cls-daygroup[data-day="금"],
+  .cls-grid[data-day="토"] .cls-daygroup[data-day="토"],
+  .cls-grid[data-day="일"] .cls-daygroup[data-day="일"] {
+    display: flex;
   }
 }
 

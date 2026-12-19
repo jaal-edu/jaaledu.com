@@ -32,6 +32,7 @@
   const tabs = $(".cls-tabs");
   const legend = $(".cls-legend");
   const grid = $(".cls-grid");
+  const dayBar = $(".cls-days");
   const sheet = $(".cls-sheet");
   const form = $(".cls-form");
   const done = $(".cls-done");
@@ -86,6 +87,7 @@
     });
     days.forEach((day, column) => {
       const group = el("section", "cls-daygroup");
+      group.dataset.day = day;
       group.append(el("h2", "cls-day-m", `${day}요일`));
       bands.forEach((b, row) => {
         const cell = el("div", "cls-cell");
@@ -98,6 +100,21 @@
         group.append(cell);
       });
       grid.append(group);
+    });
+
+    // 좁은 화면에서 쓰는 요일 단추. "전체"는 요일마다 묶어 모두 보여 준다.
+    delete grid.dataset.day;
+    dayBar.replaceChildren();
+    ["전체", ...days].forEach((day) => {
+      const button = el("button", "cls-daybtn", day);
+      button.type = "button";
+      button.setAttribute("aria-pressed", String(day === "전체"));
+      button.addEventListener("click", () => {
+        if (day === "전체") delete grid.dataset.day;
+        else grid.dataset.day = day;
+        dayBar.querySelectorAll(".cls-daybtn").forEach((other) => other.setAttribute("aria-pressed", String(other === button)));
+      });
+      dayBar.append(button);
     });
 
     const courses = [...new Set(list.map((c) => c.course))];
@@ -193,8 +210,8 @@
     status.classList.remove("is-error");
     status.textContent = "";
     if (!check()) return;
-    // 접수 주소가 비어 있으면(시안) 보내지 않고 완료 화면만 보여 준다.
-    if (!form.dataset.endpoint) return finish();
+    // 접수 주소가 비어 있거나 주소에 ?preview 가 붙으면 보내지 않고 완료 화면만 보여 준다(시안 확인용).
+    if (!form.dataset.endpoint || new URLSearchParams(location.search).has("preview")) return finish();
 
     const body = {
       form: "class",
