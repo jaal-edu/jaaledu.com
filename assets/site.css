@@ -1410,3 +1410,52 @@ td:first-child {
 .winter-apply {
   margin: 20px 0 0;
 }
+
+/* 채널 연결(카카오톡 채널, 인스타그램, 네이버 플레이스). 오시는 길 카드와 바닥글에 둔다. */
+
+.channels-title {
+  margin: 20px 0 8px;
+}
+
+.channels .icon,
+.footer-social .icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.site-footer .container {
+  grid-template-columns: minmax(0, 2fr) auto minmax(0, 1fr);
+}
+
+.footer-social {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.footer-social a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--surface-strong);
+  color: var(--text);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.footer-social a:active {
+  transform: scale(0.96);
+}
+
+@media (max-width: 767px) {
+  .site-footer .container {
+    grid-template-columns: 1fr;
+  }
+}
+
+.icon.icon-line {
+  fill: none;
+  stroke: currentColor;
+}
