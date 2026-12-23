@@ -1,0 +1,607 @@
+/* 단과 수업 신청(/class/). 요일 × 시간대 시간표에서 수업 칸을 누르면 신청 창이 뜬다.
+   넓은 화면은 7일 표, 좁은 화면은 요일마다 한 묶음으로 쌓는다. 세부 과목의 색은 --hue 하나로 정한다. */
+
+.cls {
+  padding-top: 56px;
+  padding-bottom: 96px;
+}
+
+.cls-head {
+  max-width: 640px;
+  margin-bottom: 32px;
+}
+
+.cls-eyebrow {
+  color: var(--accent);
+}
+
+.cls-head .title {
+  margin: 4px 0 12px;
+}
+
+.cls-pick {
+  position: sticky;
+  top: var(--header);
+  z-index: 5;
+  margin: 0 -16px;
+  padding: 10px 16px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.cls-tabs,
+.cls-days {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.cls-days {
+  display: none;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.cls-daybtn {
+  flex: 1;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.cls-daybtn[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.cls-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--surface-strong);
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cls-tab:active {
+  transform: scale(0.97);
+}
+
+.cls-tab[aria-selected="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.cls-tab .n {
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
+}
+
+.cls :is(button, a):focus-visible,
+.cls-sheet :is(input, select, textarea, button, a):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.cls-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  min-height: 20px;
+  margin: 8px 0 12px;
+  color: var(--text-muted);
+}
+
+.cls-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cls-legend i,
+.cls-card::before {
+  background: hsl(var(--hue) 55% 48%);
+}
+
+.cls-legend i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+/* 표 */
+.cls-grid {
+  display: grid;
+  grid-template-columns: 64px repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  padding: 10px;
+  border-radius: 20px;
+  background: var(--surface);
+}
+
+.cls-day,
+.cls-band {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.cls-day {
+  height: 40px;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.cls-day.is-weekend {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.cls-band {
+  flex-direction: column;
+  gap: 2px;
+  color: var(--text-muted);
+  line-height: 1.3;
+}
+
+.cls-band small {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.cls-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 72px;
+  border-radius: 12px;
+}
+
+.cls-cell:empty {
+  background: color-mix(in srgb, var(--bg) 60%, transparent);
+}
+
+.cls-daygroup {
+  display: contents;
+}
+
+.cls-daygroup > .cls-day-m {
+  display: none;
+}
+
+.cls-card {
+  --hue: 205;
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  padding: 10px 10px 10px 14px;
+  border: 0;
+  border-radius: 12px;
+  background: hsl(var(--hue) 60% 95%);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.2s;
+}
+
+.cls-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+}
+
+@media (hover: hover) {
+  .cls-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px -12px rgb(0 40 70 / 0.45);
+  }
+  .cls-card:hover .cls-go {
+    opacity: 1;
+  }
+}
+
+.cls-card:active {
+  transform: scale(0.98);
+}
+
+.cls-card.is-pair {
+  box-shadow: 0 0 0 2px hsl(var(--hue) 55% 48%);
+}
+
+.cls-time {
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: hsl(var(--hue) 60% 30%);
+}
+
+.cls-name {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.cls-who {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.cls-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.cls-tag {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg) 75%, transparent);
+  font-size: 12px;
+  font-weight: 600;
+  color: hsl(var(--hue) 50% 30%);
+  white-space: nowrap;
+}
+
+.cls-go {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.cls-note {
+  margin-top: 16px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.cls-foot {
+  margin-top: 16px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .cls-card {
+    background: hsl(var(--hue) 30% 17%);
+  }
+  .cls-time,
+  .cls-tag {
+    color: hsl(var(--hue) 70% 78%);
+  }
+}
+
+/* 좁은 화면: 요일마다 한 묶음 */
+@media (max-width: 900px) {
+  .cls {
+    padding-top: 28px;
+    padding-bottom: 64px;
+  }
+  .cls-grid {
+    display: block;
+    padding: 0;
+    background: none;
+  }
+  .cls-grid > .cls-day,
+  .cls-grid > .cls-band,
+  .cls-cell:empty {
+    display: none;
+  }
+  .cls-daygroup {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 20px;
+  }
+  .cls-daygroup:empty,
+  .cls-daygroup.is-empty {
+    display: none;
+  }
+  .cls-daygroup > .cls-day-m {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .cls-day-m::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+  .cls-cell {
+    min-height: 0;
+    gap: 8px;
+  }
+  .cls-card {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2px 12px;
+    padding: 14px 14px 14px 18px;
+  }
+  .cls-time {
+    font-size: 14px;
+  }
+  .cls-name {
+    font-size: 16px;
+  }
+  .cls-days {
+    display: flex;
+  }
+  .cls-card {
+    padding-right: 64px;
+  }
+  .cls-go {
+    top: 50%;
+    bottom: auto;
+    right: 12px;
+    transform: translateY(-50%);
+    padding: 6px 12px;
+    font-size: 13px;
+    opacity: 1;
+  }
+  .cls-grid[data-day] .cls-daygroup {
+    display: none;
+  }
+  .cls-grid[data-day="월"] .cls-daygroup[data-day="월"],
+  .cls-grid[data-day="화"] .cls-daygroup[data-day="화"],
+  .cls-grid[data-day="수"] .cls-daygroup[data-day="수"],
+  .cls-grid[data-day="목"] .cls-daygroup[data-day="목"],
+  .cls-grid[data-day="금"] .cls-daygroup[data-day="금"],
+  .cls-grid[data-day="토"] .cls-daygroup[data-day="토"],
+  .cls-grid[data-day="일"] .cls-daygroup[data-day="일"] {
+    display: flex;
+  }
+}
+
+/* 신청 창: 넓은 화면은 오른쪽, 좁은 화면은 아래에서 올라온다. */
+.cls-sheet {
+  width: min(460px, 100vw);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  background: var(--bg);
+  color: var(--text);
+  overflow-y: auto;
+  box-shadow: var(--shadow);
+}
+
+.cls-sheet::backdrop {
+  background: rgb(10 20 30 / 0.45);
+}
+
+.cls-sheet[open] {
+  animation: cls-in 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes cls-in {
+  from {
+    transform: translateX(40px);
+    opacity: 0;
+  }
+}
+
+.cls-form,
+.cls-done {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px 28px 32px;
+}
+
+.cls-form[hidden],
+.cls-done[hidden] {
+  display: none;
+}
+
+.cls-sheet-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cls-close {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-right: -8px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.cls-close:hover {
+  background: var(--surface);
+}
+
+.cls-picked {
+  --hue: 205;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: hsl(var(--hue) 60% 95%);
+}
+
+.cls-facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 14px;
+  margin: 10px 0 0;
+}
+
+.cls-facts dt {
+  color: var(--text-muted);
+}
+
+.cls-facts dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.cls-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 12px;
+}
+
+.cls-fields :is(input[type="text"], input[type="tel"], select, textarea) {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+}
+
+.cls-fields textarea {
+  resize: vertical;
+}
+
+.cls-trap {
+  position: absolute;
+  left: -9999px;
+}
+
+.cls-check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-weight: 400;
+}
+
+.cls-check input {
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+  accent-color: var(--accent);
+  flex: none;
+}
+
+.cls-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cls-actions .button {
+  justify-content: center;
+  width: 100%;
+  height: 52px;
+}
+
+.cls-actions .button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.cls-status.is-error {
+  color: #c0392b;
+}
+
+.cls-done {
+  align-items: flex-start;
+  gap: 12px;
+  padding-top: 72px;
+}
+
+.cls-done svg {
+  color: var(--accent);
+}
+
+.cls-done .actions {
+  margin-top: 12px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .cls-picked {
+    background: hsl(var(--hue) 30% 17%);
+  }
+}
+
+@media (max-width: 600px) {
+  .cls-sheet {
+    width: 100vw;
+    height: auto;
+    max-height: 92dvh;
+    margin: auto 0 0;
+    border-radius: 20px 20px 0 0;
+  }
+  @keyframes cls-in {
+    from {
+      transform: translateY(40px);
+      opacity: 0;
+    }
+  }
+  .cls-form,
+  .cls-done {
+    padding: 16px 20px 28px;
+  }
+  .cls-done {
+    padding-top: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cls-sheet[open] {
+    animation: none;
+  }
+  .cls-card {
+    transition: none;
+  }
+}

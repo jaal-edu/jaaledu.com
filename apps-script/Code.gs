@@ -1,9 +1,9 @@
 /**
- * jaaledu.com 신청 양식(상담 신청, 설명회 신청, 윈터스쿨 등록)을 받아 Google 시트에 적는 Apps Script 웹 앱.
+ * jaaledu.com 신청 양식(상담 신청, 설명회 신청, 단과 수업 신청, 윈터스쿨 등록)을 받아 Google 시트에 적는 Apps Script 웹 앱.
  * 설치와 배포 절차는 같은 폴더의 README.md 에 있다.
  *
  * 요청: POST, 본문은 JSON 문자열(Content-Type text/plain). form 이 없거나 "consult" 면 상담 신청, "briefing" 이면 설명회 신청,
- *       "winter" 면 윈터스쿨 등록(/apply/winter/)이다.
+ *       "class" 면 단과 수업 신청(/class/), "winter" 면 윈터스쿨 등록(/apply/winter/)이다.
  * 응답: {"ok":true} 또는 {"ok":false,"error":"<코드>"}. 코드는 invalid, consent, captcha, closed, busy, server.
  *       윈터스쿨 등록은 {"ok":true,"receiptNumber":"W27-0001"} 로 접수 번호를 함께 준다.
  */
@@ -17,6 +17,11 @@ const HOURLY_LIMIT = 60; // 한 시간에 받는 건수
 const GRADES = ["예비 고1", "고1", "고2", "고3", "그 밖"];
 const TIMES = ["언제든", "오전(10시~12시)", "오후(12시~18시)", "저녁(18시~21시)"];
 const STATES = ["신규", "연락함", "상담 끝", "스팸"];
+
+// 단과 수업 신청(/class/). 시간표에서 수업 하나를 눌러 낸다. 신청을 받으면 학원이 연락해 수강을 확정한다.
+// 2027년 기준 학년으로 고른다(예비 학년, N수 없음. 2026-12-23).
+const CLASS_GRADES = ["중1", "중2", "중3", "고1", "고2", "고3"];
+const CLASS_STATES = ["신규", "연락함", "수강 확정", "취소", "스팸"];
 
 // 윈터스쿨 등록. 접수를 닫으려면 WINTER_CLOSED 를 true 로 바꾸고 새 버전으로 배포한다(사이트의 config.js closed 도 함께 바꾼다).
 const WINTER_CLOSED = false;
@@ -62,6 +67,14 @@ const FORMS = {
     row: (d, now) => [now, d.name, d.phone, d.grade, d.session, d.people, d.message, "Y", d.consentVersion, STATES[0], ""],
     summary: (d) => `학년: ${d.grade}\n회차: ${d.session}\n인원: ${d.people}`,
   },
+  class: {
+    sheet: "단과신청",
+    title: "단과 수업 신청",
+    states: CLASS_STATES,
+    headers: ["접수일시", "학생 이름", "학년", "보호자 연락처", "수업", "세부 과목", "요일", "시간", "선생님", "남긴 말", "개인정보 동의", "동의문 판", "처리 상태", "메모"],
+    row: (d, now) => [now, d.name, d.grade, d.phone, d.className, d.course, d.days, d.classTime, d.teacher, d.message, "Y", d.consentVersion, CLASS_STATES[0], ""],
+    summary: (d) => `수업: ${d.className}\n요일과 시간: ${d.days} ${d.classTime}\n선생님: ${d.teacher}\n학년: ${d.grade}`,
+  },
 };
 
 function doPost(e) {
@@ -101,15 +114,22 @@ function handle(e) {
     message: text(input.message, 1000),
     marketing: input.marketing === true,
     consentVersion: text(input.consentVersion, 20),
+    className: text(input.className, 60),
+    course: text(input.course, 30),
+    days: text(input.days, 20),
+    classTime: text(input.time, 30),
+    teacher: text(input.teacher, 30),
   };
   if (!data.name || !/^0\d{8,10}$/.test(digits)) return { ok: false, error: "invalid" };
   if (form === FORMS.consult && !GRADES.includes(data.grade)) return { ok: false, error: "invalid" };
   if (form === FORMS.briefing && !data.session) return { ok: false, error: "invalid" };
+  if (form === FORMS.class && (!CLASS_GRADES.includes(data.grade) || !data.className || !data.days)) return { ok: false, error: "invalid" };
 
   if (!passesCaptcha(input.turnstileToken)) return { ok: false, error: "captcha" };
 
   const cache = CacheService.getScriptCache();
-  const phoneKey = `p:${form.sheet}:${digits}`;
+  // 단과 수업은 한 사람이 여러 수업을 이어서 신청하므로, 같은 연락처라도 수업이 다르면 받는다.
+  const phoneKey = `p:${form.sheet}:${digits}${form === FORMS.class ? `:${text(input.classId, 10)}` : ""}`;
   if (cache.get(phoneKey)) return { ok: true };
 
   const lock = LockService.getScriptLock();

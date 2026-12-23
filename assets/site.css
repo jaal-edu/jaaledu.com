@@ -1410,3 +1410,141 @@ td:first-child {
 .winter-apply {
   margin: 20px 0 0;
 }
+
+/* 채널 연결(카카오톡 채널, 인스타그램, 네이버 플레이스). 오시는 길 카드와 바닥글에 둔다. */
+
+.channels-title {
+  margin: 20px 0 8px;
+}
+
+.channels .icon,
+.footer-social .icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.site-footer .container {
+  grid-template-columns: minmax(0, 2fr) auto minmax(0, 1fr);
+}
+
+.footer-social {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.footer-social a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--surface-strong);
+  color: var(--text);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.footer-social a:active {
+  transform: scale(0.96);
+}
+
+@media (max-width: 767px) {
+  .site-footer .container {
+    grid-template-columns: 1fr;
+  }
+}
+
+.icon.icon-line {
+  fill: none;
+  stroke: currentColor;
+}
+
+/* 잘 보이는 곳의 채널 연결: 머리 메뉴(넓은 화면은 아이콘만, 접는 메뉴에서는 이름과 함께)와 첫 화면. */
+
+.nav-channels {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: -8px;
+}
+
+.nav-channels a {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+
+.nav-channels a:hover {
+  background: var(--surface);
+}
+
+.nav-channels .icon,
+.hero-channels .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.nav-channels span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.hero-channels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.hero-channels a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text);
+  text-decoration: none;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-channels a:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 1023px) {
+  .has-menu .nav-channels {
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 12px 0 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .has-menu .site-nav .nav-channels a {
+    display: inline-flex;
+    gap: 8px;
+    width: auto;
+    min-height: 44px;
+    height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 15px;
+  }
+
+  .has-menu .nav-channels span {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+  }
+}
