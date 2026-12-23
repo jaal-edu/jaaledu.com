@@ -8,6 +8,7 @@
     ["biology", "생명과학"],
     ["integrated", "통합과학"],
     ["middle", "중등 과학"],
+    ["ai", "AI 에이전트"],
   ];
   const DAYS = ["월", "화", "수", "목", "금", "토", "일"];
   const BANDS = [
@@ -28,11 +29,14 @@
   const hour = (time) => Number(time.split(":")[0]) + Number(time.split(":")[1]) / 60;
   const bandOf = (item) => BANDS.reduce((found, band, i) => (hour(item.start) >= band[2] ? i : found), 0);
   const shortTime = (item) => `${item.start} ~ ${item.end}`;
+  // pick 인 수업은 적힌 요일 가운데 하루만 고른다.
+  const dayText = (item) => `${item.days.join(", ")}${item.pick ? " 중 하루" : ""}`;
 
   const tabs = $(".cls-tabs");
   const legend = $(".cls-legend");
   const grid = $(".cls-grid");
   const dayBar = $(".cls-days");
+  const subjectNote = $(".cls-note");
   const sheet = $(".cls-sheet");
   const form = $(".cls-form");
   const done = $(".cls-done");
@@ -57,12 +61,13 @@
     button.append(el("span", "cls-who", [item.teacher, item.target].filter(Boolean).join(" · ")));
     const tags = el("span", "cls-tags");
     item.kind.split(" · ").forEach((tag) => tags.append(el("span", "cls-tag", tag === "주 2회" ? `주 2회(${item.days.join("·")})` : tag)));
+    if (item.pick) tags.append(el("span", "cls-tag", `${item.days.join("·")} 중 하루`));
     if (item.note) tags.append(el("span", "cls-tag", item.note));
     button.append(tags, el("span", "cls-go", "신청"));
-    button.setAttribute("aria-label", `${item.days.join(", ")}요일 ${shortTime(item)} ${item.name} ${item.teacher} 신청`);
+    button.setAttribute("aria-label", `${dayText(item)} ${shortTime(item)} ${item.name} ${item.teacher} 신청`);
     button.addEventListener("click", () => open(item));
     // 주 2회 수업은 한쪽에 올리면 짝이 되는 칸도 함께 표시한다.
-    const pair = (on) => grid.querySelectorAll(`[data-id="${item.id}"]`).forEach((node) => node.classList.toggle("is-pair", on && item.days.length > 1));
+    const pair = (on) => grid.querySelectorAll(`[data-id="${item.id}"]`).forEach((node) => node.classList.toggle("is-pair", on && item.days.length > 1 && !item.pick));
     button.addEventListener("pointerenter", () => pair(true));
     button.addEventListener("pointerleave", () => pair(false));
     return button;
@@ -127,6 +132,9 @@
         item.prepend(dot);
         legend.append(item);
       });
+    const note = (window.JAAL_CLASS_NOTES || {})[subject];
+    subjectNote.textContent = note || "";
+    subjectNote.hidden = !note;
     tabs.querySelectorAll(".cls-tab").forEach((tab) => tab.setAttribute("aria-selected", String(tab.dataset.subject === subject)));
   };
 
@@ -151,7 +159,7 @@
     const facts = $(".cls-facts");
     facts.replaceChildren();
     [
-      ["요일", `${item.days.join(", ")}${item.days.length > 1 ? ` (주 ${item.days.length}회)` : ""}`],
+      ["요일", item.pick ? dayText(item) : `${item.days.join(", ")}${item.days.length > 1 ? ` (주 ${item.days.length}회)` : ""}`],
       ["시간", shortTime(item)],
       ["선생님", item.teacher],
       ["대상", item.target],
@@ -198,7 +206,7 @@
   };
 
   const finish = () => {
-    $(".cls-done-what").textContent = `${current.name} · ${current.days.join(", ")} ${shortTime(current)} · ${current.teacher}`;
+    $(".cls-done-what").textContent = `${current.name} · ${dayText(current)} ${shortTime(current)} · ${current.teacher}`;
     form.hidden = true;
     done.hidden = false;
     done.focus();
@@ -218,7 +226,7 @@
       classId: current.id,
       className: current.name,
       course: current.course,
-      days: current.days.join(", "),
+      days: dayText(current),
       time: shortTime(current),
       teacher: current.teacher,
       name: form.elements.name.value.trim(),

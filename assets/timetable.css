@@ -78,7 +78,8 @@
   #classes:has(input[value="chemistry"]:checked) [data-subject="chemistry"],
   #classes:has(input[value="biology"]:checked) [data-subject="biology"],
   #classes:has(input[value="integrated"]:checked) [data-subject="integrated"],
-  #classes:has(input[value="middle"]:checked) [data-subject="middle"] {
+  #classes:has(input[value="middle"]:checked) [data-subject="middle"],
+  #classes:has(input[value="ai"]:checked) [data-subject="ai"] {
     display: block;
   }
 }
