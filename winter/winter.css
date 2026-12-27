@@ -1,0 +1,341 @@
+/* 윈터스쿨 안내 페이지(/winter/)에만 쓰는 배치. 색, 글자, 판, 단추는 site.css 의 것을 그대로 쓴다. */
+
+html {
+  scroll-padding-top: calc(var(--header) + 16px);
+}
+
+.winter-hero {
+  padding: 72px 0 40px;
+}
+
+.winter-hero .container {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 56px;
+  align-items: center;
+}
+
+.winter-hero .display {
+  margin-bottom: 20px;
+}
+
+.winter-hero .display + .body {
+  max-width: 34ch;
+}
+
+.winter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 32px;
+}
+
+.winter-actions-note {
+  margin-top: 12px;
+}
+
+.glance {
+  gap: 16px;
+  background: var(--accent-soft);
+}
+
+.glance .info-list > div {
+  grid-template-columns: 48px minmax(0, 1fr);
+}
+
+/* 추천 대상. 체크 표시는 글자가 아니라 테두리로 그려 읽기 프로그램이 읽지 않는다. */
+
+.checks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checks li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 18px 22px;
+  background: var(--surface);
+  border-radius: 16px;
+}
+
+.checks li::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 13px;
+  margin: 5px 4px 0 6px;
+  border: solid var(--accent);
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+}
+
+/* 하루 일과 */
+
+.day-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.day-notes {
+  display: grid;
+  gap: 16px;
+}
+
+.periods {
+  width: 100%;
+  margin: 12px 0 8px;
+  border-collapse: collapse;
+  font-size: 16px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+.periods th {
+  padding: 0 0 8px;
+  text-align: left;
+  font-weight: 500;
+}
+
+.periods td {
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+}
+
+.periods td:nth-child(2) {
+  font-weight: 600;
+}
+
+.periods .is-rest td {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.periods .is-free td:nth-child(2) {
+  color: var(--accent);
+}
+
+/* 앱 화면 */
+
+.shots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.shots figure {
+  margin: 0;
+}
+
+.shots img {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.shots figcaption {
+  margin-top: 8px;
+}
+
+.card li + li {
+  margin-top: 6px;
+}
+
+.plan .body.strong {
+  margin-top: auto;
+}
+
+.fee-notes {
+  margin: 24px 0 0;
+  padding-left: 20px;
+  font-size: 16px;
+}
+
+/* 등록 절차 */
+
+.steps-list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px;
+  background: var(--surface);
+  border-radius: 20px;
+}
+
+.steps-list .flow-step {
+  margin-bottom: 8px;
+}
+
+.steps-list .body {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* 자주 묻는 질문 */
+
+.faq {
+  max-width: 800px;
+  border-top: 1px solid var(--line);
+}
+
+.faq details {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  min-height: 64px;
+  padding: 12px 0;
+  cursor: pointer;
+  list-style: none;
+  font-size: 19px;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border: solid var(--text-muted);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-3px) rotate(45deg);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.faq details[open] summary::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+.faq details > p {
+  padding: 0 32px 20px 0;
+  color: var(--text-muted);
+}
+
+/* 마지막 등록 단추 */
+
+.winter-closing {
+  background: var(--surface);
+  text-align: center;
+}
+
+.winter-closing .title + .body {
+  margin-top: 12px;
+}
+
+.winter-closing .winter-actions {
+  justify-content: center;
+}
+
+.phones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 28px;
+  margin: 32px 0 12px;
+}
+
+.phones div {
+  display: flex;
+  gap: 8px;
+}
+
+.phones dd {
+  margin: 0;
+}
+
+.phones a {
+  display: inline-block;
+  padding: 10px 0;
+  margin: -10px 0;
+}
+
+@media (max-width: 1023px) {
+  .winter-hero .container,
+  .day-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .day-grid {
+    gap: 16px;
+  }
+
+  .steps-list {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .steps-list li {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 4px 14px;
+    padding: 20px;
+  }
+
+  .steps-list .flow-step {
+    grid-row: span 2;
+    margin: 2px 0 0;
+  }
+
+  /* 아래 고정 단추가 마지막 내용을 가리지 않게 한다. */
+  body.has-cta-bar .site-footer {
+    padding-bottom: 96px;
+  }
+}
+
+@media (max-width: 767px) {
+  .winter-hero {
+    padding: 40px 0 24px;
+  }
+
+  .checks,
+  .shots {
+    grid-template-columns: 1fr;
+  }
+
+  .checks li {
+    padding: 16px 18px;
+  }
+
+  .periods {
+    font-size: 15px;
+  }
+
+  .faq summary {
+    font-size: 17px;
+  }
+
+  .winter-actions .button {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq summary::after {
+    transition: none;
+  }
+}
