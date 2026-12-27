@@ -3,26 +3,453 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex, nofollow" />
-    <title>2027 윈터스쿨 온라인 등록 | 자알</title>
-    <meta name="description" content="자기주도 알지 자알학원 2027 윈터스쿨(1. 1. ~ 2. 28.) 등록 서류를 온라인으로 작성합니다." />
+    <meta name="format-detection" content="telephone=no" />
+    <title>2027 윈터스쿨 안내와 등록 | 자기주도 알지 자알학원</title>
+    <meta
+      name="description"
+      content="천안 불당동 자알학원의 2027 윈터스쿨(1월 1일 ~ 2월 28일) 안내예요. 하루 일과, 관리 방식, 생활 규칙, 요금, 등록 절차를 확인하고 온라인으로 등록할 수 있어요."
+    />
+    <link rel="canonical" href="https://jaaledu.com/winter/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="자기주도 알지 자알학원" />
-    <meta property="og:title" content="2027 윈터스쿨 온라인 등록 | 자알" />
-    <meta property="og:description" content="2027. 1. 1. ~ 2. 28. 윈터스쿨 등록 서류를 온라인으로 작성합니다. 5분쯤 걸립니다." />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content="2027 윈터스쿨 안내와 등록 | 자알" />
+    <meta
+      property="og:description"
+      content="2027. 1. 1. ~ 2. 28. 하루 일과, 관리 방식, 요금을 확인하고 온라인으로 등록할 수 있어요."
+    />
     <meta property="og:url" content="https://jaaledu.com/winter/" />
     <meta property="og:image" content="https://jaaledu.com/assets/img/og-winter.png?v=2" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/assets/symbol.svg" type="image/svg+xml" />
-    <!-- 학부모에게 보내는 짧은 주소다. 폼은 /apply/winter/ 에 있고 여기서는 넘겨 주기만 한다. -->
-    <meta http-equiv="refresh" content="0; url=/apply/winter/" />
-    <script>
-      location.replace("/apply/winter/" + location.search);
-    </script>
+    <link rel="stylesheet" href="/assets/fonts/pretendardvariable-dynamic-subset.css" />
+    <link rel="stylesheet" href="/assets/site.css?v=20261220b" />
+    <link rel="stylesheet" href="/winter/winter.css?v=20261227" />
   </head>
   <body>
-    <p><a href="/apply/winter/">2027 윈터스쿨 온라인 등록으로 이동</a></p>
+    <!-- 윈터스쿨을 자세히 알리는 페이지다. 학부모에게 보내는 짧은 주소이기도 해서 등록 단추를 맨 위와 아래 고정 단추에 둔다.
+         등록 폼은 /apply/winter/ 에 있고, 일과와 규칙의 값은 apply/winter/config.js 의 생활 안내와 맞춘다. -->
+    <header class="site-header">
+      <div class="container">
+        <a class="brand label strong" href="/"><img src="/assets/symbol.svg" alt="" />자알</a>
+        <nav class="site-nav label" id="site-nav" aria-label="윈터스쿨 안내 메뉴">
+          <a class="wide-only" href="#fit">추천 대상</a>
+          <a class="wide-only" href="#day">하루 일과</a>
+          <a class="wide-only" href="#care">관리 방식</a>
+          <a class="wide-only" href="#rules">생활 규칙</a>
+          <a class="wide-only" href="#fee">요금</a>
+          <a class="wide-only" href="#steps">등록 절차</a>
+          <a class="wide-only" href="#faq">자주 묻는 질문</a>
+          <a class="optional" href="/apply/winter/">온라인 등록</a>
+        </nav>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>
+          <span class="visually-hidden">메뉴</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="menu-open" d="M4 7h16M4 12h16M4 17h16" />
+            <path class="menu-close" d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="winter-hero">
+        <div class="container">
+          <div>
+            <p class="hero-badge label">2027 윈터스쿨 모집 중</p>
+            <h1 class="display">겨울방학 두 달, 공부하는 하루를 만들어요</h1>
+            <p class="body subtle">
+              아침 8시 30분부터 밤 9시 30분까지 정해진 일과로 공부하고, 그날 공부한 기록은 밤마다
+              학부모님께 보내 드려요.
+            </p>
+            <div class="winter-actions">
+              <a class="button button-primary label" href="/apply/winter/">온라인으로 등록하기</a>
+              <a class="button button-secondary label" href="/#contact">상담 신청</a>
+            </div>
+            <p class="caption subtle winter-actions-note">
+              등록 서류 작성은 5분쯤 걸려요. 결제는 접수 뒤에 따로 안내해 드려요.
+            </p>
+          </div>
+          <aside class="card glance" aria-labelledby="glance-title">
+            <h2 class="heading strong" id="glance-title">한눈에 보기</h2>
+            <dl class="info-list">
+              <div>
+                <dt class="label subtle">대상</dt>
+                <dd class="body">2027년 기준 고1, 고2, 고3</dd>
+              </div>
+              <div>
+                <dt class="label subtle">기간</dt>
+                <dd class="body">2027년 1월 1일(금) ~ 2월 28일(일), 2개월</dd>
+              </div>
+              <div>
+                <dt class="label subtle">일과</dt>
+                <dd class="body">월 ~ 토 08:30 ~ 21:30 의무자습, 23:30까지 선택자습</dd>
+              </div>
+              <div>
+                <dt class="label subtle">코스</dt>
+                <dd class="body">베이직, 프리미엄</dd>
+              </div>
+              <div>
+                <dt class="label subtle">장소</dt>
+                <dd class="body">천안 불당동 퍼스트프라자 5층</dd>
+              </div>
+              <div>
+                <dt class="label subtle">등록</dt>
+                <dd class="body">온라인 등록 후 결제 안내</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" id="fit">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="title">이런 학생에게 맞아요</h2>
+            <p class="body subtle">하나라도 해당하면 이번 겨울을 자알에서 보내 보세요.</p>
+          </div>
+          <ul class="checks body">
+            <li>방학만 되면 하루가 늦게 시작되는 학생</li>
+            <li>집에서는 휴대폰과 침대 때문에 공부가 끊기는 학생</li>
+            <li>책상에 앉아 있는 시간은 긴데 남는 것이 적은 학생</li>
+            <li>계획은 세우지만 사흘을 넘기기 어려운 학생</li>
+            <li>공부한 내용을 금방 잊어서 같은 단원을 다시 보는 학생</li>
+            <li>새 학년 첫 시험을 겨울부터 준비하고 싶은 학생</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="day">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="title">하루 일과</h2>
+            <p class="body subtle">
+              0교시부터 7교시까지는 모두 함께 공부하는 의무자습이에요. 8교시와 9교시는 원하는
+              학생만 남아요.
+            </p>
+          </div>
+          <div class="day-grid">
+            <div class="card">
+              <div class="daybar" role="img" aria-label="의무자습 08시 30분부터 21시 30분까지, 선택자습 23시 30분까지">
+                <div class="daybar-track caption">
+                  <span class="daybar-must">의무자습</span>
+                  <span class="daybar-free">선택</span>
+                </div>
+                <div class="daybar-ends caption subtle"><span>08:30</span><span>23:30</span></div>
+              </div>
+              <table class="periods">
+                <caption class="visually-hidden">교시별 시간표</caption>
+                <thead>
+                  <tr class="label subtle">
+                    <th scope="col">시간</th>
+                    <th scope="col">구분</th>
+                    <th scope="col">길이</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="is-rest"><td>07:30 ~ 08:30</td><td>등원</td><td>입실, 휴대폰 제출</td></tr>
+                  <tr><td>08:30 ~ 09:00</td><td>0교시</td><td>30분</td></tr>
+                  <tr><td>09:10 ~ 10:20</td><td>1교시</td><td>70분</td></tr>
+                  <tr><td>10:40 ~ 12:00</td><td>2교시</td><td>80분</td></tr>
+                  <tr class="is-rest"><td>12:00 ~ 13:10</td><td>점심</td><td>70분</td></tr>
+                  <tr><td>13:10 ~ 14:40</td><td>3교시</td><td>90분</td></tr>
+                  <tr><td>15:00 ~ 16:20</td><td>4교시</td><td>80분</td></tr>
+                  <tr><td>16:40 ~ 18:00</td><td>5교시</td><td>80분</td></tr>
+                  <tr class="is-rest"><td>18:00 ~ 19:10</td><td>저녁</td><td>70분</td></tr>
+                  <tr><td>19:10 ~ 20:20</td><td>6교시</td><td>70분</td></tr>
+                  <tr><td>20:30 ~ 21:30</td><td>7교시</td><td>60분, 의무자습 끝</td></tr>
+                  <tr class="is-free"><td>21:40 ~ 22:30</td><td>8교시</td><td>50분, 선택</td></tr>
+                  <tr class="is-free"><td>22:40 ~ 23:30</td><td>9교시</td><td>50분, 선택</td></tr>
+                </tbody>
+              </table>
+              <p class="caption subtle">
+                교시 사이에는 10 ~ 20분씩 쉬어요. 일과는 개강 전에 바뀔 수 있고, 바뀌면 다시 알려
+                드려요.
+              </p>
+            </div>
+            <div class="day-notes">
+              <article class="card">
+                <h3 class="heading strong">하루 공부 시간</h3>
+                <p class="body">
+                  의무자습만 채워도 하루 9시간 20분이에요. 선택자습까지 하면 11시간이에요.
+                </p>
+              </article>
+              <article class="card">
+                <h3 class="heading strong">요일과 쉬는 날</h3>
+                <p class="body">
+                  월요일부터 토요일까지 같은 일과로 운영하고 공휴일도 평일과 같아요. 일요일은 자율
+                  등원이에요. 설 당일(2월 7일)만 쉬어요.
+                </p>
+              </article>
+              <article class="card">
+                <h3 class="heading strong">식사</h3>
+                <p class="body">
+                  점심과 저녁은 70분씩이고 자기 자리에서 먹을 수 있어요. 식비는 요금에 들어 있지
+                  않아요.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="care">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="title">자알이 관리하는 것</h2>
+            <p class="body subtle">
+              자리에 앉아 있는 시간이 아니라 계획하고, 공부하고, 다시 푸는 흐름을 관리해요. 모든
+              학생이 학습 관리 앱 자알e를 써요.
+            </p>
+          </div>
+          <div class="cards cards-4">
+            <article class="card">
+              <h3 class="heading strong">출결</h3>
+              <p class="body">
+                등원, 하원, 외출 때마다 입구에서 체크해요. 등록한 등원 시각에서 15분이 지나도록 오지
+                않으면 학부모님께 알림톡이 가요.
+              </p>
+            </article>
+            <article class="card">
+              <h3 class="heading strong">휴대폰과 와이파이</h3>
+              <p class="body">
+                휴대폰은 등원할 때 내고 하원할 때 돌려받아요. 열람실 와이파이는 학습 사이트만
+                열려요.
+              </p>
+            </article>
+            <article class="card">
+              <h3 class="heading strong">공부 기록과 복습</h3>
+              <p class="body">
+                타이머로 잰 공부 시간이 계획 옆에 쌓여요. 공부한 단원은 잊기 전에 다시 풀 날을 정해
+                줘요.
+              </p>
+            </article>
+            <article class="card">
+              <h3 class="heading strong">데일리 리포트</h3>
+              <p class="body">
+                등원한 날 밤마다 등하원 시각, 과목별 공부 시간, 복습 여부, 벌점을 알림톡으로 보내
+                드려요. 한 달에 한 번 월간 리포트도 드려요.
+              </p>
+            </article>
+          </div>
+          <div class="shots">
+            <figure>
+              <img src="/assets/img/app/weekly.webp" width="1600" height="1103" loading="lazy" alt="자알e 주간 계획표 화면" />
+              <figcaption class="caption subtle">학생이 직접 짜는 주간 계획표</figcaption>
+            </figure>
+            <figure>
+              <img src="/assets/img/app/timer.webp" width="1600" height="1103" loading="lazy" alt="자알e 공부 타이머 화면" />
+              <figcaption class="caption subtle">타이머로 재는 실제 공부 시간</figcaption>
+            </figure>
+            <figure>
+              <img src="/assets/img/app/review.webp" width="1600" height="1103" loading="lazy" alt="자알e 복습 화면" />
+              <figcaption class="caption subtle">잊기 전에 돌아오는 복습</figcaption>
+            </figure>
+          </div>
+          <p class="caption subtle">
+            자알e는 태블릿 전용 앱이에요. 본인 태블릿을 가져오는 것이 원칙이에요.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="rules">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="title">생활 규칙</h2>
+            <p class="body subtle">
+              모두가 집중할 수 있도록 규칙은 분명하게 지켜요. 전체 규정은 등록할 때 학생과 함께
+              확인해요.
+            </p>
+          </div>
+          <div class="cards cards-2">
+            <article class="card">
+              <h3 class="heading strong">열람실에서</h3>
+              <ul class="body">
+                <li>원내에서는 대화하지 않아요. 쪽지와 귓속말도 안 돼요.</li>
+                <li>자습 시간에는 자리를 옮기지 않고, 자지 않아요. 졸리면 스탠딩 학습존을 써요.</li>
+                <li>태블릿과 노트북은 공부할 때만 써요. 스마트 워치는 차지 않아요.</li>
+                <li>음식은 점심과 저녁 시간에만 먹어요. 그 밖에는 물과 음료만 돼요.</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3 class="heading strong">출결과 벌점</h3>
+              <ul class="body">
+                <li>결석, 지각, 조퇴, 외출은 자알e에서 미리 신청하고, 학부모님께 알림톡으로 알려 드려요.</li>
+                <li>벌점이 20점 쌓이면 학부모님께 알리고, 30점이면 상벌 위원회를 거쳐 제적될 수 있어요.</li>
+                <li>열람실 안 휴대폰 사용, 폭행, 절도 같은 일은 바로 제적이에요.</li>
+                <li>첫 등원 뒤 5일은 익히는 기간이라 벌점을 주지 않아요.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="fee">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="title">코스와 요금</h2>
+            <p class="body subtle">학생에게 필요한 관리의 정도에 맞춰 골라요.</p>
+          </div>
+          <div class="cards cards-2">
+            <article class="card plan">
+              <p class="label strong plan-tag">베이직 코스</p>
+              <h3 class="heading strong">스스로 관리하는 과정</h3>
+              <ul class="body">
+                <li>열람실 지정 좌석</li>
+                <li>출결, 휴대폰, 순찰 관리</li>
+                <li>자알e 학습 기록과 데일리, 월간 리포트</li>
+              </ul>
+              <p class="body strong">510,000원 / 월</p>
+            </article>
+            <article class="card plan plan-strong">
+              <p class="label strong plan-tag">프리미엄 코스</p>
+              <h3 class="heading strong">담임이 함께 관리하는 과정</h3>
+              <ul class="body">
+                <li>베이직의 모든 것</li>
+                <li>담임의 주간 학습 계획 점검과 면담</li>
+                <li>데일리온(영단어, 수학 오답 다시 풀기)</li>
+              </ul>
+              <p class="body strong">660,000원 / 월</p>
+            </article>
+          </div>
+          <ul class="fee-notes body subtle">
+            <li>윈터스쿨은 2개월 요금을 한 번에 결제해요. 실제 결제 금액은 할인을 반영해서 따로 안내해 드려요.</li>
+            <li>정규수업 등록생과 형제, 자매는 스터디카페 이용료에서 월 3만 원을 할인해요. 두 할인은 함께 받을 수 없어요.</li>
+            <li>인강 수강료, 교재비, 식비는 요금에 들어 있지 않아요.</li>
+            <li>3월 첫 주는 스터디카페 열람실을 무료로 이용할 수 있어요.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="steps">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="title">등록 절차</h2>
+            <p class="body subtle">온라인 등록부터 첫 등원까지 이렇게 진행돼요.</p>
+          </div>
+          <ol class="steps-list">
+            <li>
+              <span class="flow-step label">1</span>
+              <h3 class="heading strong">온라인 등록</h3>
+              <p class="body">입학 원서와 동의서를 한 번에 작성해요. 5분쯤 걸려요.</p>
+            </li>
+            <li>
+              <span class="flow-step label">2</span>
+              <h3 class="heading strong">접수 확인</h3>
+              <p class="body">학원에서 접수 내용을 확인해요.</p>
+            </li>
+            <li>
+              <span class="flow-step label">3</span>
+              <h3 class="heading strong">결제 안내</h3>
+              <p class="body">보호자 연락처로 결제 안내를 보내 드려요. 현장 카드 결제도 돼요.</p>
+            </li>
+            <li>
+              <span class="flow-step label">4</span>
+              <h3 class="heading strong">오리엔테이션</h3>
+              <p class="body">일정은 결제 안내와 함께 알려 드려요.</p>
+            </li>
+            <li>
+              <span class="flow-step label">5</span>
+              <h3 class="heading strong">첫 등원</h3>
+              <p class="body">1월 1일(금)에 함께 시작해요.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="title">자주 묻는 질문</h2>
+          </div>
+          <div class="faq">
+            <details>
+              <summary class="heading strong">태블릿이 없으면 어떻게 하나요?</summary>
+              <p class="body">
+                자알e는 태블릿 전용 앱이라 태블릿이 없으면 이용할 수 없어요. 대여는 개별로 안내해
+                드릴 예정이에요. 등록할 때 태블릿이 있는지 알려 주세요.
+              </p>
+            </details>
+            <details>
+              <summary class="heading strong">인강은 들을 수 있나요?</summary>
+              <p class="body">
+                네, 들을 수 있어요. 열람실 와이파이는 학습 사이트만 열리고, 유튜브 강좌는 담임이나
+                관리자 확인을 받고 들어요.
+              </p>
+            </details>
+            <details>
+              <summary class="heading strong">학원이나 병원 때문에 중간에 나가야 하면요?</summary>
+              <p class="body">
+                자알e에서 외출이나 조퇴를 미리 신청하면 돼요. 신청 내용은 학부모님께 알림톡으로
+                알려 드려요.
+              </p>
+            </details>
+            <details>
+              <summary class="heading strong">일요일에도 나올 수 있나요?</summary>
+              <p class="body">네, 일요일은 자율 등원이에요.</p>
+            </details>
+            <details>
+              <summary class="heading strong">개강한 뒤에 등록할 수 있나요?</summary>
+              <p class="body">중도 등록 요금 기준은 정해지는 대로 안내해 드려요. 먼저 전화로 문의해 주세요.</p>
+            </details>
+            <details>
+              <summary class="heading strong">중간에 그만두면 환불되나요?</summary>
+              <p class="body">
+                스터디카페 이용료는 한 달을 30일로 보고 이용한 날수만큼을 뺀 금액을 환불해요. 학원
+                교습비는 학원법 시행령의 교습비 반환 기준을 따라요. 자세한 기준은 등록 폼에서 확인할
+                수 있어요.
+              </p>
+            </details>
+            <details>
+              <summary class="heading strong">윈터스쿨이 끝나면 계속 다닐 수 있나요?</summary>
+              <p class="body">
+                네, 자알은 학기 중에도 운영해요. 3월부터는 학기 요금이 적용돼요.
+                <a href="/#programs">프로그램과 요금 보기</a>
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="section winter-closing" id="contact">
+        <div class="container">
+          <h2 class="title">이번 겨울, 자알에서 시작해요</h2>
+          <p class="body subtle">등록 서류는 온라인으로 5분이면 작성할 수 있어요.</p>
+          <div class="winter-actions">
+            <a class="button button-primary label" href="/apply/winter/">온라인으로 등록하기</a>
+            <a class="button button-secondary label" href="/#contact">상담 신청</a>
+          </div>
+          <dl class="phones label">
+            <div><dt class="subtle">대표</dt><dd><a href="tel:041-552-2526">041-552-2526</a></dd></div>
+            <div><dt class="subtle">스터디카페</dt><dd><a href="tel:010-2627-0452">010-2627-0452</a></dd></div>
+            <div><dt class="subtle">수업</dt><dd><a href="tel:010-6482-2526">010-6482-2526</a></dd></div>
+          </dl>
+          <p class="caption subtle">충청남도 천안시 서북구 불당21로 67-12 퍼스트프라자 5층. <a href="/#visit">오시는 길</a></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="caption subtle">
+          <p class="label strong" style="color: var(--text)">(주)자알학원</p>
+          <p>JAAL EDU Co., Ltd.</p>
+          <p>대표 송진화, 사업자등록번호 670-86-02776</p>
+          <p>충청남도 천안시 서북구 불당21로 67-8, 4층 404호</p>
+        </div>
+        <nav class="footer-links label" aria-label="정책">
+          <a href="/privacy/"><strong>개인정보 처리방침</strong></a>
+          <a href="mailto:contact@jaaledu.com">contact@jaaledu.com</a>
+        </nav>
+      </div>
+    </footer>
+
+    <div class="cta-bar" hidden>
+      <a class="button button-secondary label" href="tel:041-552-2526">전화하기</a>
+      <a class="button button-primary label" href="/apply/winter/">온라인으로 등록하기</a>
+    </div>
+    <script src="/assets/nav.js?v=20261206" defer></script>
   </body>
 </html>
