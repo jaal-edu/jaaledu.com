@@ -916,7 +916,7 @@ img {
   display: grid;
   grid-template-columns: 240px minmax(0, 1fr);
   gap: 64px;
-  padding: 56px 0 96px;
+  padding-block: 56px 96px;
 }
 
 .doc-toc {
