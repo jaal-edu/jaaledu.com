@@ -138,7 +138,9 @@
     tabs.querySelectorAll(".cls-tab").forEach((tab) => tab.setAttribute("aria-selected", String(tab.dataset.subject === subject)));
   };
 
-  SUBJECTS.forEach(([key, label]) => {
+  // 수업이 하나도 없는 과목은 단추를 만들지 않는다.
+  const shown = SUBJECTS.filter(([key]) => classes.some((c) => c.subject === key));
+  shown.forEach(([key, label]) => {
     const tab = el("button", "cls-tab", label);
     tab.type = "button";
     tab.role = "tab";
@@ -164,6 +166,7 @@
       ["선생님", item.teacher],
       ["대상", item.target],
       ["구분", [item.kind, item.note].filter(Boolean).join(" · ")],
+      ["수업료", item.fee ? `${item.fee.toLocaleString("ko-KR")}원 (4주 기준)` : ""],
     ]
       .filter(([, value]) => value)
       .forEach(([term, value]) => facts.append(el("dt", "", term), el("dd", "", value)));
@@ -264,7 +267,7 @@
   });
 
   const wanted = location.hash.slice(1);
-  draw(SUBJECTS.some(([key]) => key === wanted) ? wanted : SUBJECTS[0][0]);
+  draw(shown.some(([key]) => key === wanted) ? wanted : shown[0][0]);
   // 시간표의 수업 주소(/class/?c=c03)로 들어오면 그 수업 신청 창을 바로 연다.
   const direct = classes.find((c) => c.id === new URLSearchParams(location.search).get("c"));
   if (direct) {
