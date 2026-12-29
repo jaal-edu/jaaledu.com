@@ -49,7 +49,7 @@
     </main>
 
     <dialog class="cls-sheet" aria-labelledby="cls-sheet-title">
-      <form class="cls-form" data-endpoint="https://script.google.com/macros/s/AKfycbxddoBfrkmufVxDvTNeonehtMnY3twIIItiQ7NJqok6MedisM2VK9x_5SvvpmuwBkmLdg/exec" data-consent-version="2026-12-28" novalidate>
+      <form class="cls-form" data-endpoint="https://script.google.com/macros/s/AKfycbxddoBfrkmufVxDvTNeonehtMnY3twIIItiQ7NJqok6MedisM2VK9x_5SvvpmuwBkmLdg/exec" data-consent-version="2026-12-29" novalidate>
         <div class="cls-sheet-top">
           <p class="label strong cls-eyebrow">수업 신청</p>
           <button type="button" class="cls-close" aria-label="닫기">
@@ -75,6 +75,10 @@
             </select>
           </div>
           <div class="field field-wide">
+            <label class="label strong" for="cls-school">학교</label>
+            <input id="cls-school" name="school" type="text" autocomplete="off" placeholder="예: 불당고등학교" maxlength="30" required />
+          </div>
+          <div class="field field-wide">
             <label class="label strong" for="cls-phone">보호자 연락처</label>
             <input id="cls-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13" required />
           </div>
@@ -88,7 +92,7 @@
           </div>
           <label class="cls-check label field-wide">
             <input type="checkbox" name="privacy" required />
-            <span>개인정보 수집과 이용에 동의해요 <span class="subtle">(필수)</span>. 이름, 학년, 연락처를 수업 신청 확인에 쓰고 1년 뒤 지워요. 학생이 만 14세 미만이면 보호자가 신청하고 동의해 주세요. <a href="/privacy/" target="_blank" rel="noopener">처리방침</a></span>
+            <span>개인정보 수집과 이용에 동의해요 <span class="subtle">(필수)</span>. 이름, 학교, 학년, 연락처를 수업 신청 확인에 쓰고 1년 뒤 지워요. 학생이 만 14세 미만이면 보호자가 신청하고 동의해 주세요. <a href="/privacy/" target="_blank" rel="noopener">처리방침</a></span>
           </label>
         </div>
 
@@ -111,6 +115,6 @@
     </dialog>
 
     <script src="/class/data.js?v=20261227"></script>
-    <script src="/class/class.js?v=20261223b"></script>
+    <script src="/class/class.js?v=20261229"></script>
   </body>
 </html>
