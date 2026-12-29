@@ -200,6 +200,7 @@
   const check = () => {
     if (!form.elements.name.value.trim()) return fail(form.elements.name, "학생 이름을 적어 주세요.");
     if (!form.elements.grade.value) return fail(form.elements.grade, "학년을 골라 주세요.");
+    if (!form.elements.school.value.trim()) return fail(form.elements.school, "학교를 적어 주세요.");
     if (!/^0\d{8,10}$/.test(digits(phone.value))) return fail(phone, "연락처를 다시 확인해 주세요.");
     if (!form.elements.privacy.checked) return fail(form.elements.privacy, "개인정보 수집과 이용에 동의해야 신청할 수 있어요.");
     return true;
@@ -231,6 +232,7 @@
       teacher: current.teacher,
       name: form.elements.name.value.trim(),
       grade: form.elements.grade.value,
+      school: form.elements.school.value.trim(),
       phone: phone.value,
       message: form.elements.message.value.trim(),
       privacy: true,
