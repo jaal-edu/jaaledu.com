@@ -3,9 +3,9 @@
 window.JAAL_CLASSES = [
   {"id": "c01", "subject": "physics", "course": "물리학", "days": ["월", "금"], "start": "9:00", "end": "12:00", "name": "물리학 특강", "note": "1월 첫 주 개강", "teacher": "송진화 원장", "target": "", "kind": "방학 특강 · 주 2회", "fee": 360000},
   {"id": "c02", "subject": "physics", "course": "물리학", "days": ["화", "목"], "start": "13:00", "end": "16:00", "name": "물리학 특강", "note": "", "teacher": "윤상이 선생님", "target": "무학년", "kind": "방학 특강 · 주 2회", "fee": 360000},
-  {"id": "c03", "subject": "physics", "course": "물리학", "days": ["수"], "start": "16:30", "end": "19:30", "name": "물리학 내신반", "note": "", "teacher": "이정아 선생님", "target": "고2", "kind": "내신반", "fee": 180000},
+  {"id": "c03", "subject": "physics", "course": "물리학", "days": ["수"], "start": "16:30", "end": "19:30", "name": "물리학 정규반", "note": "", "teacher": "이정아 선생님", "target": "고2", "kind": "정규", "fee": 180000},
   {"id": "c06", "subject": "physics", "course": "물리학", "days": ["토"], "start": "13:00", "end": "16:00", "name": "물리학 정규반", "note": "1월 개강", "teacher": "윤상이 선생님", "target": "고2", "kind": "정규 · 8주 완성 1회독", "fee": 180000},
-  {"id": "c07", "subject": "physics", "course": "물리학", "days": ["토"], "start": "16:00", "end": "19:00", "name": "물리학 내신반", "note": "", "teacher": "이정아 선생님", "target": "고2", "kind": "내신반", "fee": 180000},
+  {"id": "c07", "subject": "physics", "course": "물리학", "days": ["토"], "start": "16:00", "end": "19:00", "name": "물리학 정규반", "note": "", "teacher": "이정아 선생님", "target": "고2", "kind": "정규", "fee": 180000},
   {"id": "c09", "subject": "physics", "course": "물리학", "days": ["일"], "start": "9:00", "end": "12:00", "name": "물리학 정규반 (레벨별)", "note": "1월 개강", "teacher": "윤상이 선생님", "target": "고2", "kind": "정규 · 8주 완성 1회독", "fee": 180000},
   {"id": "c11", "subject": "physics", "course": "역학과 에너지", "days": ["화"], "start": "16:00", "end": "19:00", "name": "역학과 에너지 특강", "note": "", "teacher": "윤상이 선생님", "target": "무학년", "kind": "특강 · 주 1회", "fee": 180000},
   {"id": "c12", "subject": "physics", "course": "역학과 에너지", "days": ["일"], "start": "13:00", "end": "16:00", "name": "역학과 에너지 정규반", "note": "1월 개강", "teacher": "윤상이 선생님", "target": "고2·3", "kind": "정규 · 8주 완성 1회독", "fee": 180000},
