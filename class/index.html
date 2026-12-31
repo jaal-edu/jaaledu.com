@@ -49,7 +49,7 @@
     </main>
 
     <dialog class="cls-sheet" aria-labelledby="cls-sheet-title">
-      <form class="cls-form" data-endpoint="https://script.google.com/macros/s/AKfycbxddoBfrkmufVxDvTNeonehtMnY3twIIItiQ7NJqok6MedisM2VK9x_5SvvpmuwBkmLdg/exec" data-consent-version="2026-12-29" novalidate>
+      <form class="cls-form" data-endpoint="https://script.google.com/macros/s/AKfycbxddoBfrkmufVxDvTNeonehtMnY3twIIItiQ7NJqok6MedisM2VK9x_5SvvpmuwBkmLdg/exec" data-consent-version="2026-12-31" novalidate>
         <div class="cls-sheet-top">
           <p class="label strong cls-eyebrow">수업 신청</p>
           <button type="button" class="cls-close" aria-label="닫기">
@@ -83,6 +83,10 @@
             <input id="cls-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13" required />
           </div>
           <div class="field field-wide">
+            <label class="label strong" for="cls-student-phone">학생 연락처 <span class="subtle">(선택)</span></label>
+            <input id="cls-student-phone" name="studentPhone" type="tel" inputmode="numeric" autocomplete="off" placeholder="010-0000-0000" maxlength="13" />
+          </div>
+          <div class="field field-wide">
             <label class="label strong" for="cls-message">남기실 말 <span class="subtle">(선택)</span></label>
             <textarea id="cls-message" name="message" rows="2" maxlength="500"></textarea>
           </div>
@@ -92,7 +96,7 @@
           </div>
           <label class="cls-check label field-wide">
             <input type="checkbox" name="privacy" required />
-            <span>개인정보 수집과 이용에 동의해요 <span class="subtle">(필수)</span>. 이름, 학교, 학년, 연락처를 수업 신청 확인에 쓰고 1년 뒤 지워요. 학생이 만 14세 미만이면 보호자가 신청하고 동의해 주세요. <a href="/privacy/" target="_blank" rel="noopener">처리방침</a></span>
+            <span>개인정보 수집과 이용에 동의해요 <span class="subtle">(필수)</span>. 이름, 학교, 학년, 보호자와 학생 연락처를 수업 신청 확인에 쓰고 1년 뒤 지워요. 학생이 만 14세 미만이면 보호자가 신청하고 동의해 주세요. <a href="/privacy/" target="_blank" rel="noopener">처리방침</a></span>
           </label>
         </div>
 
@@ -114,7 +118,7 @@
       </div>
     </dialog>
 
-    <script src="/class/data.js?v=20261230"></script>
-    <script src="/class/class.js?v=20261229c"></script>
+    <script src="/class/data.js?v=20261230b"></script>
+    <script src="/class/class.js?v=20261231"></script>
   </body>
 </html>

@@ -186,12 +186,16 @@
 
   const phone = form.elements.phone;
   const digits = (value) => value.replace(/\D/g, "");
-  phone.addEventListener("input", () => {
-    const d = digits(phone.value).slice(0, 11);
-    const rest = d.slice(3);
-    const mid = rest.length > 7 ? 4 : 3;
-    phone.value = [d.slice(0, 3), rest.slice(0, mid), rest.slice(mid)].filter(Boolean).join("-");
-  });
+  const studentPhone = form.elements.studentPhone;
+  // 번호를 적는 동안 010-0000-0000 모양으로 맞춘다.
+  [phone, studentPhone].forEach((field) =>
+    field.addEventListener("input", () => {
+      const d = digits(field.value).slice(0, 11);
+      const rest = d.slice(3);
+      const mid = rest.length > 7 ? 4 : 3;
+      field.value = [d.slice(0, 3), rest.slice(0, mid), rest.slice(mid)].filter(Boolean).join("-");
+    }),
+  );
 
   const fail = (field, message) => {
     status.textContent = message;
@@ -204,7 +208,8 @@
     if (!form.elements.name.value.trim()) return fail(form.elements.name, "학생 이름을 적어 주세요.");
     if (!form.elements.grade.value) return fail(form.elements.grade, "학년을 골라 주세요.");
     if (!form.elements.school.value.trim()) return fail(form.elements.school, "학교를 적어 주세요.");
-    if (!/^0\d{8,10}$/.test(digits(phone.value))) return fail(phone, "연락처를 다시 확인해 주세요.");
+    if (!/^0\d{8,10}$/.test(digits(phone.value))) return fail(phone, "보호자 연락처를 다시 확인해 주세요.");
+    if (studentPhone.value && !/^0\d{8,10}$/.test(digits(studentPhone.value))) return fail(studentPhone, "학생 연락처를 다시 확인해 주세요.");
     if (!form.elements.privacy.checked) return fail(form.elements.privacy, "개인정보 수집과 이용에 동의해야 신청할 수 있어요.");
     return true;
   };
@@ -237,6 +242,7 @@
       grade: form.elements.grade.value,
       school: form.elements.school.value.trim(),
       phone: phone.value,
+      studentPhone: studentPhone.value,
       message: form.elements.message.value.trim(),
       privacy: true,
       consentVersion: form.dataset.consentVersion,

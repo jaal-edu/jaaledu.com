@@ -71,8 +71,8 @@ const FORMS = {
     sheet: "단과신청",
     title: "단과 수업 신청",
     states: CLASS_STATES,
-    headers: ["접수일시", "학생 이름", "학년", "학교", "보호자 연락처", "수업", "세부 과목", "요일", "시간", "선생님", "남긴 말", "개인정보 동의", "동의문 판", "처리 상태", "메모"],
-    row: (d, now) => [now, d.name, d.grade, d.school, d.phone, d.className, d.course, d.days, d.classTime, d.teacher, d.message, "Y", d.consentVersion, CLASS_STATES[0], ""],
+    headers: ["접수일시", "학생 이름", "학년", "학교", "보호자 연락처", "학생 연락처", "수업", "세부 과목", "요일", "시간", "선생님", "남긴 말", "개인정보 동의", "동의문 판", "처리 상태", "메모"],
+    row: (d, now) => [now, d.name, d.grade, d.school, d.phone, d.studentPhone, d.className, d.course, d.days, d.classTime, d.teacher, d.message, "Y", d.consentVersion, CLASS_STATES[0], ""],
     summary: (d) => `수업: ${d.className}\n요일과 시간: ${d.days} ${d.classTime}\n선생님: ${d.teacher}\n학년: ${d.grade}`,
   },
 };
@@ -104,9 +104,11 @@ function handle(e) {
   if (input.privacy !== true && input.consent !== true) return { ok: false, error: "consent" };
 
   const digits = String(input.phone || "").replace(/\D/g, "");
+  const studentDigits = String(input.studentPhone || "").replace(/\D/g, "");
   const data = {
     name: text(input.name, 30),
     phone: formatPhone(digits),
+    studentPhone: /^0\d{8,10}$/.test(studentDigits) ? formatPhone(studentDigits) : "",
     grade: text(input.grade, 20),
     time: TIMES.includes(input.time) ? input.time : TIMES[0],
     session: text(input.session, 60),
@@ -291,14 +293,17 @@ function sheetFor(form) {
       sheet = null;
     }
   }
-  // 단과신청 탭에 "학교" 칸이 없으면(2026-12-29 전에 만든 탭) 학년 오른쪽에 칸을 끼운다. 그전에 받은 줄은 학교가 빈칸으로 남는다.
+  // 단과신청 탭에 나중에 더한 칸("학교" 2026-12-29, "학생 연락처" 2026-12-31)이 없으면 제자리에 칸을 끼운다.
+  // 그전에 받은 줄은 그 칸이 빈칸으로 남는다. 머리글 오른쪽에 직원이 더한 칸은 그대로 밀린다.
   if (sheet && form === FORMS.class && sheet.getLastRow() > 0) {
-    const current = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
-    const gradeColumn = current.indexOf("학년") + 1;
-    if (!current.includes("학교") && gradeColumn > 0) {
-      sheet.insertColumnAfter(gradeColumn);
-      sheet.getRange(1, gradeColumn + 1).setValue("학교").setFontWeight("bold");
-    }
+    [["학교", "학년"], ["학생 연락처", "보호자 연락처"]].forEach(([added, after]) => {
+      const current = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+      const column = current.indexOf(after) + 1;
+      if (!current.includes(added) && column > 0) {
+        sheet.insertColumnAfter(column);
+        sheet.getRange(1, column + 1).setValue(added).setFontWeight("bold");
+      }
+    });
   }
   if (!sheet) {
     sheet = book.insertSheet(form.sheet);
